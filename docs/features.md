@@ -168,3 +168,7 @@ Offline preparation now exposes saved-resource progress and bounded download fai
 ## Implemented expansion: Wave A
 
 Favourites and recent tool IDs, a bounded first-image original preview, dimension presets and target-size controls are implemented. PDF reorder/reverse requires a complete unique page permutation; page numbering adds positive Latin digits at the displayed bottom centre; metadata removal deletes the standard Info dictionary and catalogue XMP only. It does not remove personal information from page content, annotations or attachments. Existing input/output limits and disposable-worker cancellation apply. See [expansion evidence](evidence/expansion-wave-a.json) and [the delivery plan](next-release-plan.md) for verification and remaining gates.
+
+## Next expansion priority: visual editing
+
+Direct canvas editing and background-removal feasibility now precede further standalone format expansion. The planned workflow combines crop/adjust, text/shapes/layers, undo/redo, foreground selection and mask correction in one workspace. These capabilities are not shipped by this documentation update. Editable watermark-layer deletion and flattened-image retouch remain separate operations. See [supported inputs, prototype limits and acceptance conditions](visual-editor-plan.md).

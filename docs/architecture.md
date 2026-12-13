@@ -113,3 +113,7 @@ Manifest and asset downloads during explicit preparation have per-resource20seco
 ### Wave A discovery and PDF expansion
 
 Preference storage accepts catalogue tool IDs only, never file content or names. Original-image previews validate headers before a reduced decode, re-encode a session-local preview and revoke object URLs on replacement/navigation. Preferences remain in the UI layer. PDF reordering, numbering and standard metadata removal reuse the PDF worker engine and existing job limits. Metadata removal is bounded to Info and catalogue XMP, with a visible non-redaction warning. No dependency was added.
+
+### Visual editing priority and scene boundary
+
+The next expansion prioritizes a direct image canvas and background-removal feasibility. UI selection, gestures and permissions stay outside serializable scene commands and export algorithms. Preview and export share document-space coordinates; reduced preview pixels never become the export source. Undo stores bounded commands, with mask-history limits established separately by measurement. Imported image retouch is approximate, while deleting an editable watermark layer removes the layer exactly. PDF/Office workspaces retain their own fidelity contracts. See [the visual-editor plan](visual-editor-plan.md).

@@ -10,6 +10,10 @@ The desktop goal API currently cannot edit or reactivate its unfinished blocked 
 
 [AnyDoc](https://github.com/firecrawl/anydoc) provides a MIT-licensed Rust/WASM document-to-Markdown engine. Its browser build is a candidate for local semantic extraction from Office files. It does not establish faithful Office-to-PDF rendering, arbitrary PDF editing or browser OCR. Hosted OCR is outside Lubo's local processing boundary.
 
+## Priority update: direct editing first
+
+The user requested background removal, retouching and an easy visual editing workspace after Wave A. The next milestone is now V1 direct image editing plus V2 background-removal feasibility, followed by mask refinement/retouch and document workspaces. This supersedes the B→C→D ordering below, which remains a capability grouping. See the [visual-editor delivery contract](visual-editor-plan.md). No calendar delivery date or model eligibility is claimed before prototype measurements.
+
 ## Delivery order
 
 | Wave                                  | Concrete deliverables                                                                                                                                                                        | Acceptance                                                                                                                                                                                                         |
