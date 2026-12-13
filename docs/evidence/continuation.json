@@ -40,12 +40,16 @@
     "Vercel deployment7ce5c42 completed successfully",
     "Verified deployed response headers and actual domain metadata",
     "Live image export600x600 and PDF rasterization3pages passed",
-    "OCR/AI candidate review inspected Paddle package and pinned model size/license metadata"
+    "OCR/AI candidate review inspected Paddle package and pinned model size/license metadata",
+    "Original live offline preparation eventually reported readiness",
+    "Offline progress and bounded download protocol implemented and locally verified",
+    "Offline progress/timeout update2f0737c passed Ubuntu CI and Vercel deployment",
+    "Live update-waiting notice correctly requested all app tabs close before preparation"
   ],
   "blocking_conditions": [
     "Physical-device and spoken screen-reader coverage remains unverified",
     "Repeated resource benchmarks, full privacy lifecycle capture and deployed update/rollback remain open"
   ],
   "consecutive_goal_turns_with_browser_blocker": 0,
-  "next_action": "Continue live offline preparation tab2 at https://lubo-eight.vercel.app/tools/pdf-to-images/. Its UI remains at a long-running preparation reminder, without a completion or failure message. Live exports and headers passed. OCR/AI review is a candidate decision, not an implemented model feature."
+  "next_action": "Verify fresh updated offline preparation and disconnected exports after old test tabs are released. Broader physical-device, spoken screen-reader and repeated resource gates remain open. OCR/AI candidates are documented, with Paddle prioritized for benchmark; no untested models were added to core routes."
 }

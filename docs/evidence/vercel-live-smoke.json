@@ -20,11 +20,10 @@
     },
     {
       "operation": "prepare-offline",
-      "result": "still running past30second UI reminder; completion unverified at time of capture"
+      "result": "Original deployed preparation eventually reported Ready offline. This verifies readiness feedback, not a disconnected export or every cached tool."
     }
   ],
   "limitations": [
-    "Smoke checks do not establish physical-device, full privacy lifecycle, spoken screen-reader or performance acceptance.",
-    "Offline readiness reminder is not proof of failure or completion."
+    "Smoke checks do not establish physical-device, full privacy lifecycle, spoken screen-reader or performance acceptance."
   ]
 }

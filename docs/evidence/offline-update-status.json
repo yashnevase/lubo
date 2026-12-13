@@ -1,0 +1,14 @@
+{
+  "commit": "2f0737c30e20a7470c2b2ccbdac23aa0b7e97d90",
+  "ci": {
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/yashnevase/lubo/actions/runs/49143356657"
+  },
+  "vercel_commit_status": "success",
+  "live_ui": "A new version is ready. Close all Lubo tabs, reopen the site, and prepare offline again.",
+  "limits": [
+    "Fresh updated preparation completion not verified because a stale error tab could not be closed through browser controls.",
+    "Earlier deployed preparation reported readiness. No disconnected export or full two-version migration acceptance claimed."
+  ]
+}
