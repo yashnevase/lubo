@@ -4,7 +4,7 @@ Lubo is a browser-local toolkit for everyday image, PDF, spreadsheet and archive
 
 ## Current status
 
-Implementation dated 13 December 2026. The local release builds successfully and has automated output tests. Browser smoke checks and responsive inspection ran during development. Final native Chrome repetition covers 23 tool routes, with ZIP extraction repetition interrupted by browser-control failures. Keyboard discovery, Enter submission, result chaining and file-list focus were checked. Spoken screen-reader verification and the broader device/resource matrix remain incomplete. Public production readiness and cross-device acceptance remain unproven. See [release verification](docs/release-verification.md) for exact evidence and remaining gates.
+Implementation dated 13 December 2026. The local release builds successfully and has automated output tests. Browser smoke checks and responsive inspection ran during development. Final browser repetition covers all 24 tool routes, including ZIP extraction with independently matched output hashes. Keyboard discovery, Enter submission, result chaining and file-list focus were checked. Spoken screen-reader verification and the broader device/resource matrix remain incomplete. Public production readiness and cross-device acceptance remain unproven. See [release verification](docs/release-verification.md) for exact evidence and remaining gates.
 
 ## Run locally
 

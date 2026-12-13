@@ -1,6 +1,6 @@
 {
   "goal_status": "blocked",
-  "classification": "no_progress",
+  "classification": "progress",
   "completed": [
     "resource hardening",
     "38 automated regressions",
@@ -29,13 +29,18 @@
     "Independent Chrome PDF viewer visibly preserved leading-zero IDs, quoted-comma name and numeric strings after spreadsheet round trip",
     "Native SHA256 output exactly matched independent shasum reference",
     "Native batch rename produced ordered names and completed batch ZIP download",
-    "Native standalone ZIP creation completed two-file archive download"
+    "Native standalone ZIP creation completed two-file archive download",
+    "Configured Vercel Astro build, matching privacy/security headers and update cache rules",
+    "Verified Vercel production-domain canonical, robots and sitemap output",
+    "Committed and pushed source to https://github.com/yashnevase/lubo.git",
+    "Restored in-app browser passed final ZIP extraction and batch download",
+    "Independent unzip integrity and SHA256 comparisons verified extracted CSV and PDF bytes"
   ],
   "blocking_conditions": [
-    "Connected browser automation remains unavailable, but native Chrome fallback now works",
-    "Physical-device and screen-reader coverage remains unverified",
-    "Retained Sites project returns NOT_FOUND and is absent from current Sites inventory"
+    "Physical-device and spoken screen-reader coverage remains unverified",
+    "Repeated browser resource benchmarks and full privacy lifecycle capture remain open",
+    "Live Vercel deployment URL needed after user imports repository"
   ],
-  "consecutive_goal_turns_with_browser_blocker": 3,
-  "next_action": "Restore reliable browser/file-picker interaction to finish extraction and browser-based verification. The same picker activation failure persisted across three consecutive goal turns. Final device, spoken screen-reader and repeated resource checks remain open."
+  "consecutive_goal_turns_with_browser_blocker": 0,
+  "next_action": "User can import yashnevase/lubo into Vercel using repository settings. Verify deployed headers, workers, exports and offline/update behavior once a deployment URL exists. Browser connection is restored; do not repeat the former unavailable-browser blocker."
 }

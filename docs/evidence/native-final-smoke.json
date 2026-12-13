@@ -139,6 +139,13 @@
       "input": "sample.csv and sample.pdf",
       "settings": "defaults",
       "observed": "two-file ZIP download1565bytes completed"
+    },
+    {
+      "tool": "extract-zip",
+      "input": "sample.zip generated independently with Python zipfile from sample.csv and sample.pdf",
+      "settings": "defaults",
+      "observed": "two outputs sample.csv74bytes and sample.pdf1.4KB, batch ZIP download completed, browser error/warning log empty",
+      "independent_output_check": "unzip -t passes, unzip -p piped to shasum matches both source fixture digests byte-for-byte"
     }
   ],
   "accessibility": [
@@ -152,7 +159,6 @@
   "limitations": [
     "No spoken screen-reader announcement verification",
     "Independent WebP decode denied filesystem access",
-    "Full remaining tool and device matrix incomplete",
-    "Final extraction repetition interrupted by browser restart and native-picker activation failure. Earlier extraction and automated archive evidence remains separate."
+    "All24routes have smoke evidence; broader device, spoken screen-reader and resource acceptance remains incomplete."
   ]
 }

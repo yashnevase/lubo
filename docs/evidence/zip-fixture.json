@@ -1,0 +1,9 @@
+{
+  "fixture": "tests/fixtures/sample.zip",
+  "generator": "Python standard-library zipfile ZIP_DEFLATED",
+  "sha256": "a815511383767a7ff02241b227a73c827d76620b45b0e66f8726285c818864d3",
+  "contents": [
+    "sample.csv",
+    "sample.pdf"
+  ]
+}
