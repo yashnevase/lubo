@@ -109,3 +109,7 @@ Deployment verification includes npm12 clean installation because npm11 missed i
 ### Offline preparation progress and bounded downloads
 
 Manifest and asset downloads during explicit preparation have per-resource20second abort budgets. Existing release-cache entries are reused. Progress messages keep the page channel alive, while readiness requires all assets. The generated-worker protocol is verified after build. Deployed two-version behavior and real offline exports remain separate checks.
+
+### Wave A discovery and PDF expansion
+
+Preference storage accepts catalogue tool IDs only, never file content or names. Original-image previews validate headers before a reduced decode, re-encode a session-local preview and revoke object URLs on replacement/navigation. Preferences remain in the UI layer. PDF reordering, numbering and standard metadata removal reuse the PDF worker engine and existing job limits. Metadata removal is bounded to Info and catalogue XMP, with a visible non-redaction warning. No dependency was added.

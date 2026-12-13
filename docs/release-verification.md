@@ -1,6 +1,6 @@
 # Local release verification
 
-Recorded 13 December 2026. Status is a usable local implementation with outstanding production acceptance gates. The complete planning catalogue remains the long-term roadmap. The current product exposes 24 working-operation routes. NoDoc and NoDoc Web were outside all edit paths.
+Recorded 13 December 2026. Status is a usable local implementation with outstanding production acceptance gates. The complete planning catalogue remains the long-term roadmap. The current product exposes 27 working-operation routes. NoDoc and NoDoc Web were outside all edit paths.
 
 ## Implemented release
 
@@ -10,7 +10,7 @@ Image tools cover resize, compression with a checked maximum file size, conversi
 
 ## Automated evidence
 
-`npm run check` passes. `npm test` passes 38 regression cases. Tests generate and reopen PDF, XLSX and ZIP outputs, preserve ordered pages and values, exercise malformed CSV and archives, handle saved formula zeroes and missing results, check pagination, test exact-size search and impossible targets, and verify SHA-256 against a standard vector. Batch tests cover sequencing, partial failure, combined jobs and output limits.
+`npm run check` passes. `npm test` passes 41 regression cases. Tests generate and reopen PDF, XLSX and ZIP outputs, preserve ordered pages and values, exercise malformed CSV and archives, handle saved formula zeroes and missing results, check pagination, test exact-size search and impossible targets, and verify SHA-256 against a standard vector. Batch tests cover sequencing, partial failure, combined jobs and output limits.
 
 Resource-hardening tests cover image header dimensions before decoding, generic rename limits, a writable boundary that stops excessive ZIP expansion before retention, and oversized XLSX internal-file metadata. XLSX additionally streams every entry before loading it into ExcelJS. Workbook parsing remains a full in-memory operation after that preflight. Tests do not establish a universal safe-memory threshold.
 
@@ -131,3 +131,7 @@ The production build now checks the generated service-worker protocol in an isol
 The original public preparation attempt later reported Ready offline before its test tab closed. This updates the earlier pending observation. The in-app browser subsequently displayed a network error for a different stale tab. A disconnected export was not verified in this public run. The progress/timeout change remains useful robustness work, without asserting that the original preparation necessarily failed.
 
 Commit2f0737c passed Ubuntu CI run49143356657 and Vercel reported deployment success. A fresh public tab displayed the waiting-version notice when Prepare for offline was selected, correctly requesting all Lubo tabs close before preparation. A stale in-app error tab could not be closed through browser controls, so fresh updated preparation completion remains unverified. No skipWaiting bypass was used. See evidence/offline-update-status.json.
+
+## Wave A expansion verification
+
+Favourites survive reload, recent tool discovery works, and the original image preview identifies source dimensions and reduced-preview intent. Browser image export using the 600×600 preset and 10KiB limit produced a 9.7KiB JPEG. The new PDF routes were exercised consecutively: reverse three pages, number them 5–7, then remove standard metadata. Independent Poppler tools confirmed reversed text order, footer digits and no Info/XMP metadata on the exported fixture. A separate four-rotation fixture was reopened and its text streams tested; Poppler rendering confirmed the 90-degree page footer at displayed bottom centre. Automated cases cover invalid permutations/start values, metadata removal, rotated numbering and source-byte preservation. No dependency was added; pdf-lib remains 1.17.1. See [structured evidence](evidence/expansion-wave-a.json). This does not complete physical-device, repeated memory, spoken screen-reader or public offline-update acceptance.

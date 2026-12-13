@@ -1,4 +1,5 @@
 import { tools, type Category } from "../lib/catalog";
+import { readToolIds, writeToolIds } from "../lib/preferences";
 let cleanupWorkspace: (() => void) | undefined;
 function mountWorkspace(initialFiles: File[] = []) {
   cleanupWorkspace?.();
@@ -6,6 +7,13 @@ function mountWorkspace(initialFiles: File[] = []) {
   const root = document.querySelector<HTMLElement>(".workspace")!;
   const operation = root.dataset.operation!;
   const category = root.dataset.category as Category;
+  writeToolIds(
+    "lubo-recent",
+    [
+      operation,
+      ...readToolIds("lubo-recent").filter((id) => id !== operation),
+    ].slice(0, 8),
+  );
   const fileInput = document.querySelector<HTMLInputElement>("#files")!;
   const fileList = document.querySelector<HTMLOListElement>("#file-list")!;
   const run = document.querySelector<HTMLButtonElement>("#run")!;
@@ -20,6 +28,56 @@ function mountWorkspace(initialFiles: File[] = []) {
   let packing = false;
   let navigating = false;
   const urls: string[] = [];
+  let previewFile: File | undefined;
+  let previewUrl: string | undefined;
+  let previewGeneration = 0;
+  async function updateOriginalPreview() {
+    const section = document.querySelector<HTMLElement>("#source-preview");
+    if (!section || files[0] === previewFile) return;
+    const generation = ++previewGeneration;
+    previewFile = files[0];
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = undefined;
+    section.hidden = true;
+    if (!previewFile) return;
+    const file = previewFile;
+    let bitmap: ImageBitmap | undefined;
+    try {
+      const { inspectImageHeader } = await import("../engines/image");
+      const header = inspectImageHeader(
+        new Uint8Array(await file.slice(0, 1024 * 1024).arrayBuffer()),
+        file.size,
+      );
+      const scale = Math.min(1, 960 / header.width, 600 / header.height);
+      bitmap = await createImageBitmap(file, {
+        imageOrientation: "from-image",
+        resizeWidth: Math.max(1, Math.round(header.width * scale)),
+        resizeHeight: Math.max(1, Math.round(header.height * scale)),
+      });
+      const surface = document.createElement("canvas");
+      surface.width = bitmap.width;
+      surface.height = bitmap.height;
+      const context = surface.getContext("2d");
+      if (!context) return;
+      context.drawImage(bitmap, 0, 0);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        surface.toBlob(resolve, "image/png"),
+      );
+      surface.width = surface.height = 1;
+      if (!blob || generation !== previewGeneration) return;
+      previewUrl = URL.createObjectURL(blob);
+      document.querySelector<HTMLImageElement>("#source-image")!.src =
+        previewUrl;
+      document.querySelector("#source-facts")!.textContent =
+        `${header.width} × ${header.height} source pixels · ${bytes(file.size)}`;
+      section.hidden = false;
+    } catch {
+      // Unsupported previews do not prevent the worker from reporting its
+      // own supported-input error when the user processes the file.
+    } finally {
+      bitmap?.close();
+    }
+  }
   const bytes = (size: number) =>
     size < 1024
       ? `${size} B`
@@ -39,6 +97,7 @@ function mountWorkspace(initialFiles: File[] = []) {
     document.querySelector("#output-list")!.replaceChildren();
   }
   function refresh(focus?: { index: number; action: number }) {
+    void updateOriginalPreview();
     fileList.replaceChildren();
     document.querySelector<HTMLElement>("#file-section")!.hidden =
       files.length === 0;
@@ -145,6 +204,28 @@ function mountWorkspace(initialFiles: File[] = []) {
       (target || fileInput).focus();
     }
   }
+  document
+    .querySelector<HTMLSelectElement>("#size-preset")
+    ?.addEventListener("change", (event) => {
+      const [width, height] = (
+        event.currentTarget as HTMLSelectElement
+      ).value.split("x");
+      if (!width || !height) return;
+      (form.elements.namedItem("width") as HTMLInputElement).value = width;
+      (form.elements.namedItem("height") as HTMLInputElement).value = height;
+      releaseOutputs();
+    });
+  form
+    .querySelectorAll<HTMLInputElement>(
+      'input[name="width"],input[name="height"]',
+    )
+    .forEach((field) => {
+      field.addEventListener("input", () => {
+        const preset =
+          document.querySelector<HTMLSelectElement>("#size-preset");
+        if (preset) preset.value = "";
+      });
+    });
   function add(selected: File[]) {
     if (busy || navigating) return;
     errorBox.hidden = true;
@@ -454,6 +535,8 @@ function mountWorkspace(initialFiles: File[] = []) {
     }
   };
   const pageHide = () => {
+    previewGeneration++;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
     worker?.terminate();
     urls.forEach(URL.revokeObjectURL);
   };

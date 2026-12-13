@@ -79,6 +79,27 @@ const accept =
             Add more files
           </button>
         </div>
+        {image && tool.id !== "contact-sheet" && (
+          <section
+            class="source-preview"
+            id="source-preview"
+            hidden
+            aria-label="Original image preview"
+          >
+            <div class="preview-caption">
+              <strong>Original</strong>
+              <span id="source-facts"></span>
+            </div>
+            <img
+              id="source-image"
+              alt="Preview of the first selected original image"
+            />
+            <p class="micro-note">
+              First selected image. Your exported result appears below after
+              processing.
+            </p>
+          </section>
+        )}
         <div id="progress-section" class="progress-section" hidden>
           <div class="progress-header">
             <span id="progress-label" role="status" aria-live="polite">
@@ -151,6 +172,16 @@ const accept =
           {image && tool.id !== "contact-sheet" && (
             <>
               <label>
+                Quick size
+                <select id="size-preset">
+                  <option value="">Custom dimensions</option>
+                  <option value="600x600">600 × 600 · square</option>
+                  <option value="1200x1200">1200 × 1200 · square</option>
+                  <option value="1920x1080">1920 × 1080 · landscape</option>
+                  <option value="1080x1920">1080 × 1920 · portrait</option>
+                </select>
+              </label>
+              <label>
                 File format
                 <select name="format">
                   <option value="image/jpeg">JPEG</option>
@@ -198,7 +229,7 @@ const accept =
                   value="85"
                 />
               </label>
-              {tool.id === "compress-image" && (
+              {image && (
                 <label>
                   Maximum file size · KB
                   <input
@@ -258,6 +289,48 @@ const accept =
               Watermark text
               <input name="text" maxlength="100" value="DRAFT" required />
             </label>
+          )}
+          {tool.id === "reorder-pdf" && (
+            <>
+              <label>
+                Page order
+                <select name="order">
+                  <option value="reverse">Reverse all pages</option>
+                  <option value="custom">Custom complete order</option>
+                </select>
+              </label>
+              <label>
+                Custom page order
+                <input name="pages" placeholder="e.g. 3, 1-2" />
+                <small>
+                  For custom order, include every page exactly once.
+                  Document-level forms and bookmarks may change.
+                </small>
+              </label>
+            </>
+          )}
+          {tool.id === "number-pdf" && (
+            <label>
+              Start numbering at
+              <input
+                name="start"
+                type="number"
+                min="1"
+                max="999999"
+                value="1"
+                required
+              />
+              <small>
+                Numbers appear at the bottom centre, respecting page rotation.
+              </small>
+            </label>
+          )}
+          {tool.id === "clean-pdf-metadata" && (
+            <p class="micro-note">
+              Removes the document-info dictionary and catalogue XMP. Text,
+              images, annotations and attachments may still contain personal
+              information. This is not redaction.
+            </p>
           )}
           {["split-pdf", "remove-pdf-pages", "rotate-pdf"].includes(
             tool.id,

@@ -188,3 +188,125 @@ test("compression rejects invalid quality or page subsets before loading its ren
     /whole document/,
   );
 });
+
+test("PDF reordering requires a complete permutation and preserves source bytes", async () => {
+  const file = await fixture([100, 200, 300]);
+  const source = await file.arrayBuffer();
+  const reversed = await reopen("reorder-pdf", [file]);
+  assert.deepEqual(
+    reversed.getPages().map((page) => page.getWidth()),
+    [300, 200, 100],
+  );
+  const custom = await reopen("reorder-pdf", [file], {
+    order: "custom",
+    pages: "3,1-2",
+  });
+  assert.deepEqual(
+    custom.getPages().map((page) => page.getWidth()),
+    [300, 100, 200],
+  );
+  for (const pages of ["1,2", "1,2,2", "3,1,2,2", "4,1,2"]) {
+    await assert.rejects(
+      reopen("reorder-pdf", [file], { order: "custom", pages }),
+    );
+  }
+  assert.deepEqual(await file.arrayBuffer(), source);
+});
+
+test("metadata removal clears standard properties and the XMP object without changing page geometry", async () => {
+  const { PDFDict } = await import("pdf-lib");
+  const document = await PDFDocument.create();
+  document.setTitle("Private title marker");
+  document.setAuthor("Private author marker");
+  document.addPage([420, 590]);
+  const xmp = document.context.stream("Private XMP marker", {
+    Type: "Metadata",
+    Subtype: "XML",
+  });
+  document.catalog.set(PDFName.of("Metadata"), document.context.register(xmp));
+  const source = await document.save();
+  const file = new File([source.slice().buffer], "metadata.pdf", {
+    type: "application/pdf",
+  });
+  const [result] = await processPdf("clean-pdf-metadata", [file], {}, report);
+  const cleaned = await PDFDocument.load(await result.blob.arrayBuffer(), {
+    updateMetadata: false,
+  });
+  assert.equal(cleaned.context.trailerInfo.Info, undefined);
+  assert.equal(cleaned.getTitle(), undefined);
+  assert.equal(cleaned.getAuthor(), undefined);
+  assert.equal(cleaned.getProducer(), undefined);
+  assert.equal(cleaned.catalog.has(PDFName.of("Metadata")), false);
+  assert.equal(
+    cleaned.context
+      .enumerateIndirectObjects()
+      .some(
+        ([, object]) =>
+          object instanceof PDFDict && object.has(PDFName.of("Author")),
+      ),
+    false,
+  );
+  assert.deepEqual(cleaned.getPage(0).getSize(), { width: 420, height: 590 });
+  assert.deepEqual(new Uint8Array(await file.arrayBuffer()), source);
+});
+
+test("page numbering keeps rotations and adds text without rebuilding the source pages", async () => {
+  const { degrees, PDFArray, PDFRawStream, decodePDFRawStream } =
+    await import("pdf-lib");
+  const document = await PDFDocument.create();
+  for (const rotation of [0, 90, 180, 270]) {
+    const page = document.addPage([420, 590]);
+    page.setRotation(degrees(rotation));
+  }
+  const file = new File(
+    [(await document.save()).slice().buffer],
+    "rotations.pdf",
+    { type: "application/pdf" },
+  );
+  const numbered = await reopen("number-pdf", [file], { start: "5" });
+  assert.deepEqual(
+    numbered.getPages().map((page) => page.getRotation().angle),
+    [0, 90, 180, 270],
+  );
+  numbered.getPages().forEach((page, index) => {
+    const contents = page.node.lookup(PDFName.of("Contents"), PDFArray);
+    const text = Array.from({ length: contents.size() }, (_, offset) =>
+      new TextDecoder().decode(
+        decodePDFRawStream(contents.lookup(offset, PDFRawStream)).decode(),
+      ),
+    ).join("\n");
+    const encodedLabel = String(5 + index)
+      .charCodeAt(0)
+      .toString(16);
+    assert.ok(text.includes(`<${encodedLabel}> Tj`));
+  });
+  for (const start of ["0", "-1", "1.5", "1000000", "no"]) {
+    await assert.rejects(
+      reopen("number-pdf", [file], { start }),
+      /Start numbering/,
+    );
+  }
+  const cropped = await PDFDocument.create();
+  cropped.addPage([420, 590]).setCropBox(40, 60, 300, 400);
+  const cropFile = new File(
+    [(await cropped.save()).slice().buffer],
+    "crop.pdf",
+  );
+  const cropResult = await reopen("number-pdf", [cropFile]);
+  assert.deepEqual(cropResult.getPage(0).getCropBox(), {
+    x: 40,
+    y: 60,
+    width: 300,
+    height: 400,
+  });
+  const streams = cropResult
+    .getPage(0)
+    .node.lookup(PDFName.of("Contents"), PDFArray);
+  const content = new TextDecoder().decode(
+    decodePDFRawStream(
+      streams.lookup(streams.size() - 1, PDFRawStream),
+    ).decode(),
+  );
+  // The baseline is 20 points above the crop origin, not the hidden media edge.
+  assert.match(content, /1 0 0 1 186\.942 80 Tm/);
+});

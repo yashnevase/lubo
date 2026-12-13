@@ -1,16 +1,16 @@
 # Lubo by NoDoc
 
-Lubo is a browser-local toolkit for everyday image, PDF, spreadsheet and archive tasks. Its first local release contains 24 tool routes with shared worker processing, previews, cancellation, downloads, and compatible operation chains.
+Lubo is a browser-local toolkit for everyday image, PDF, spreadsheet and archive tasks. Its first local release contains 27 tool routes with shared worker processing, previews, cancellation, downloads, and compatible operation chains.
 
 Live site: [lubo-eight.vercel.app](https://lubo-eight.vercel.app/)
 
 ## Current status
 
-Implementation dated 13 December 2026. The local release builds successfully and has automated output tests. Browser smoke checks and responsive inspection ran during development. Final browser repetition covers all 24 tool routes, including ZIP extraction with independently matched output hashes. Keyboard discovery, Enter submission, result chaining and file-list focus were checked. Spoken screen-reader verification and the broader device/resource matrix remain incomplete. Public production readiness and cross-device acceptance remain unproven. See [release verification](docs/release-verification.md) for exact evidence and remaining gates.
+Implementation dated 13 December 2026. The local release builds successfully and has automated output tests. Browser smoke checks and responsive inspection ran during development. The original browser repetition covered 24 tool routes; the three new PDF routes have separate export checks, including ZIP extraction with independently matched output hashes. Keyboard discovery, Enter submission, result chaining and file-list focus were checked. Spoken screen-reader verification and the broader device/resource matrix remain incomplete. Public production readiness and cross-device acceptance remain unproven. See [release verification](docs/release-verification.md) for exact evidence and remaining gates.
 
 ## Run locally
 
-Use Node 24.11 or newer within a supported Node release and npm 11. Install from the lockfile with `npm ci --ignore-scripts`. Run `npm run dev` for development. Run `npm run check`, `npm test`, `npm run build`, and `python3 scripts/check-static.py` for verification. Start the production build with `npm run preview` and open `http://127.0.0.1:4321`. Set `LUBO_PORT` to choose another port.
+Use Node 24.11 or newer within a supported Node release and npm 12.2.3 (the clean-install CI version). Install from the lockfile with `npm ci --ignore-scripts`. Run `npm run dev` for development. Run `npm run check`, `npm test`, `npm run build`, and `python3 scripts/check-static.py` for verification. Start the production build with `npm run preview` and open `http://127.0.0.1:4321`. Set `LUBO_PORT` to choose another port.
 
 `dist/` is the static deployment output. Serve over HTTP on localhost or HTTPS. Opening `index.html` directly from disk cannot run module workers and the service worker reliably. The preview server applies the same security headers as `public/_headers`.
 
@@ -35,6 +35,8 @@ Table PDF export supports Latin-1 text and rebuilds readable tables from values.
 PDF image export/compression accepts up to 50 pages. Image-based compression removes interactive and selectable content when it produces a smaller rebuilt file. Otherwise the exact original is retained. Other PDF edits can invalidate signatures and affect forms/bookmarks, so inspect exported documents. Encrypted PDFs and password-protected ZIP extraction are excluded.
 
 Background removal, OCR, creative design, broader Office formats, AI, companions and video remain planned expansions.
+
+Expansion now adds favourites/recent tools, bounded original-image previews, dimension presets, PDF reorder/reverse, page numbering and standard metadata removal. Metadata removal is not redaction. See the [expanded delivery plan](docs/next-release-plan.md).
 
 ## Read the plan
 

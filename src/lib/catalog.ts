@@ -97,6 +97,27 @@ export const tools = [
     description: "Add a clear mark to every page.",
   },
   {
+    id: "reorder-pdf",
+    name: "Reorder PDF pages",
+    category: "PDF",
+    icon: "merge",
+    description: "Reverse the document or choose a complete page order.",
+  },
+  {
+    id: "number-pdf",
+    name: "Number PDF pages",
+    category: "PDF",
+    icon: "text",
+    description: "Add clear page numbers to your document.",
+  },
+  {
+    id: "clean-pdf-metadata",
+    name: "Remove PDF metadata",
+    category: "PDF",
+    icon: "clean",
+    description: "Clear standard document properties and XMP metadata.",
+  },
+  {
     id: "images-to-pdf",
     name: "Images to PDF",
     category: "PDF",

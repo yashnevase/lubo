@@ -67,7 +67,9 @@ async function readPdf(
   if (!signature.includes("%PDF-"))
     throw new Error("Choose a valid PDF document.");
   try {
-    const document = await library.PDFDocument.load(bytes);
+    const document = await library.PDFDocument.load(bytes, {
+      updateMetadata: false,
+    });
     checkPages(document.getPageCount());
     return document;
   } catch (error) {
@@ -520,6 +522,77 @@ export async function processPdf(
     copied.forEach((page) => output.addPage(page));
     suffix = operation === "split-pdf" ? "extracted" : "pages-removed";
     details = `${keep.length} pages · source document preserved`;
+  } else if (operation === "reorder-pdf") {
+    const mode = options.order || "reverse";
+    if (!["reverse", "custom"].includes(mode))
+      throw new Error("Choose reverse or custom page order.");
+    const order =
+      mode === "reverse"
+        ? input.getPageIndices().reverse()
+        : (options.pages || "")
+            .split(",")
+            .flatMap((part) => parsePageRange(part, input.getPageCount()));
+    if (
+      order.length !== input.getPageCount() ||
+      new Set(order).size !== order.length
+    ) {
+      throw new Error("Include every page exactly once, for example 3, 1-2.");
+    }
+    output = await library.PDFDocument.create();
+    (await output.copyPages(input, order)).forEach((page) =>
+      output.addPage(page),
+    );
+    suffix = "reordered";
+    details = `${order.length} pages in the requested order · document-level forms and bookmarks may change`;
+  } else if (operation === "clean-pdf-metadata") {
+    if (input.context.trailerInfo.Info) {
+      const info = input.context.trailerInfo.Info;
+      if (info instanceof library.PDFRef) input.context.delete(info);
+      input.context.trailerInfo.Info = undefined;
+    }
+    const xmp = input.catalog.get(library.PDFName.of("Metadata"));
+    if (xmp instanceof library.PDFRef) input.context.delete(xmp);
+    input.catalog.delete(library.PDFName.of("Metadata"));
+    suffix = "metadata-removed";
+    details =
+      "Document-info properties and catalogue XMP removed · content, annotations and attachments are not redacted";
+  } else if (operation === "number-pdf") {
+    const start = Number(options.start || "1");
+    if (!Number.isSafeInteger(start) || start < 1 || start > 999999)
+      throw new Error("Start numbering between 1 and 999999.");
+    const font = await input.embedFont(library.StandardFonts.Helvetica);
+    input.getPages().forEach((page, index) => {
+      const label = `${start + index}`;
+      const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+      const { x: originX, y: originY, width, height } = page.getCropBox();
+      const displayWidth = rotation === 90 || rotation === 270 ? height : width;
+      const displayHeight =
+        rotation === 90 || rotation === 270 ? width : height;
+      const size = 11;
+      const textWidth = font.widthOfTextAtSize(label, size);
+      if (displayWidth < textWidth + 16 || displayHeight < 40)
+        throw new Error("A page is too small for readable numbering.");
+      const x = (displayWidth - textWidth) / 2;
+      const y = 20;
+      const position =
+        rotation === 90
+          ? { x: width - y, y: x }
+          : rotation === 180
+            ? { x: width - x, y: height - y }
+            : rotation === 270
+              ? { x: y, y: height - x }
+              : { x, y };
+      page.drawText(label, {
+        x: originX + position.x,
+        y: originY + position.y,
+        size,
+        font,
+        rotate: library.degrees(rotation),
+        color: library.rgb(0.12, 0.12, 0.12),
+      });
+    });
+    suffix = "numbered";
+    details = `${input.getPageCount()} pages numbered from ${start} · bottom centre of displayed page`;
   } else if (operation === "rotate-pdf") {
     const rotation = Number(options.rotation ?? "90");
     if (![90, 180, 270].includes(rotation))

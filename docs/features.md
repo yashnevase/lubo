@@ -1,6 +1,6 @@
 # Feature catalogue
 
-Research date 13 December 2026. This is the complete proposed capability catalogue. A selected first-release subset is now implemented in 24 tool routes. The authoritative current implementation list and verification limits are in [release verification](release-verification.md) and `src/lib/catalog.ts`. Remaining entries retain their original planning status. The catalogue prioritizes coherent workflows and verified output over advertised tool counts.
+Research date 13 December 2026. This is the complete proposed capability catalogue. A selected first-release subset is now implemented in 27 tool routes. The authoritative current implementation list and verification limits are in [release verification](release-verification.md) and `src/lib/catalog.ts`. Remaining entries retain their original planning status. The catalogue prioritizes coherent workflows and verified output over advertised tool counts.
 
 ## Reading the catalogue
 
@@ -164,3 +164,7 @@ Vercel import configuration now declares the Astro static build, full build pipe
 OCR remains an expansion gate. Benchmark the official PaddleOCR.js mobile/tiny pipeline against Tesseract before choosing the default. Local document embeddings are the first additional model experiment, followed by optional background removal/audio/text generation only after their quality, size, licensing and device gates. See [browser AI review](research/browser-ai.md). No OCR or LLM route was added to the core release.
 
 Offline preparation now exposes saved-resource progress and bounded download failure. The shared page prevents duplicate preparation clicks. Generated-worker protocol checks cover completion and a stalled download without claiming physical-device/offline acceptance.
+
+## Implemented expansion: Wave A
+
+Favourites and recent tool IDs, a bounded first-image original preview, dimension presets and target-size controls are implemented. PDF reorder/reverse requires a complete unique page permutation; page numbering adds positive Latin digits at the displayed bottom centre; metadata removal deletes the standard Info dictionary and catalogue XMP only. It does not remove personal information from page content, annotations or attachments. Existing input/output limits and disposable-worker cancellation apply. See [expansion evidence](evidence/expansion-wave-a.json) and [the delivery plan](next-release-plan.md) for verification and remaining gates.

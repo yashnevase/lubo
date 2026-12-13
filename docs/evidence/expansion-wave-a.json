@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "scope": "Wave A implementation; release-wide gates remain open",
+  "engines": {
+    "pdf-lib": "1.17.1",
+    "Astro": "7.5.1",
+    "Node": "v24.11.0"
+  },
+  "fixtures": {
+    "image": "sample.png (800x600, 102.6KiB browser display)",
+    "pdf": "sample.pdf (3 pages, generated public sample)",
+    "rotations": "generated 420x590 point pages rotated 0/90/180/270, numbering starts at 5",
+    "metadata": "generated Info author/title and catalogue XMP fixture",
+    "crop": "420x590 media, crop x40 y60 width300 height400"
+  },
+  "checks": {
+    "automated": "41 tests, type check, static build and generated offline-worker protocol",
+    "browser": "IAB on ARM64 Mac; favourite persistence, recent discovery, image preview/preset, PDF reverse > number > metadata removal exports",
+    "independent_pdf": "Poppler pdftotext confirms pages 3/2/1 and numbers 5/6/7; pdfinfo reports no Info/XMP; pdftoppm confirms 90-degree page footer displayed bottom centre",
+    "mobile": "390x844 emulation, content width390, single card width340, favourite target44px",
+    "keyboard": "fresh port4324: Enter removes final favourite, focus moves to Favourites filter, empty state appears; no console warnings/errors"
+  },
+  "limitations": [
+    "No physical mobile measurements",
+    "No spoken screen-reader acceptance",
+    "No repeated memory or processing benchmark claimed",
+    "Public offline update/rollback and full privacy lifecycle remain open"
+  ],
+  "dependencies_added": []
+}

@@ -104,34 +104,73 @@ import { tools, categories, icon } from "../lib/catalog";
       </span>
       <span>LOCAL PROCESSING · ZERO SIGNUP</span>
     </div>
+    <div class="library-controls" role="group" aria-label="Your tool library">
+      <button
+        class="library-filter selected"
+        data-library="all"
+        aria-pressed="true"
+      >
+        All tools
+      </button>
+      <button
+        class="library-filter"
+        data-library="favourites"
+        aria-pressed="false"
+      >
+        Favourites
+      </button>
+      <button class="library-filter" data-library="recent" aria-pressed="false">
+        Recently opened
+      </button>
+      <span>Saved on this device · tool names only</span>
+    </div>
+    <p
+      id="preference-feedback"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></p>
     <div class="tool-grid">
       {tools.map((tool) => (
-        <a
-          class:list={["tool-card", tool.category.toLowerCase()]}
-          href={`/tools/${tool.id}/`}
-          data-name={`${tool.name} ${tool.description}`}
-          data-tool-category={tool.category}
-        >
-          <div class="card-top">
-            <span class="tool-icon" set:html={icon(tool.icon)} />
-            {"featured" in tool && tool.featured && (
-              <span class="featured-label">EVERYDAY FAVOURITE</span>
-            )}
-          </div>
-          <h3>{tool.name}</h3>
-          <p>{tool.description}</p>
-          <div class="card-bottom">
-            <span>{tool.category}</span>
-            <span class="open-label">
-              Open tool <span aria-hidden="true">+</span>
-            </span>
-          </div>
-        </a>
+        <article class="tool-entry" data-tool-id={tool.id}>
+          <button
+            class="favourite-toggle"
+            data-favourite={tool.id}
+            aria-label={`Save ${tool.name} to favourites`}
+            aria-pressed="false"
+          >
+            ☆
+          </button>
+          <a
+            class:list={["tool-card", tool.category.toLowerCase()]}
+            href={`/tools/${tool.id}/`}
+            data-name={`${tool.name} ${tool.description}`}
+            data-tool-category={tool.category}
+          >
+            <div class="card-top">
+              <span class="tool-icon" set:html={icon(tool.icon)} />
+              {"featured" in tool && tool.featured && (
+                <span class="featured-label">EVERYDAY FAVOURITE</span>
+              )}
+            </div>
+            <h3>{tool.name}</h3>
+            <p>{tool.description}</p>
+            <div class="card-bottom">
+              <span>{tool.category}</span>
+              <span class="open-label">
+                Open tool <span aria-hidden="true">+</span>
+              </span>
+            </div>
+          </a>
+        </article>
       ))}
     </div>
     <div id="no-results" class="empty-search" hidden>
       <h3>No tools found</h3>
-      <p>Try “resize”, “PDF” or “ZIP”.</p>
+      <p>
+        Try another search or category. Save tools with the star button to build
+        your favourites.
+      </p>
       <button class="button secondary" id="clear-search">
         Clear search
       </button>
@@ -148,29 +187,87 @@ import { tools, categories, icon } from "../lib/catalog";
     </a>
   </section>
   <script>
+    import { readToolIds, writeToolIds } from "../lib/preferences";
     const input = document.querySelector<HTMLInputElement>("#tool-search")!;
     let category = "All";
+    let library = "all";
+    let favourites = readToolIds("lubo-favourites");
+    const recent = readToolIds("lubo-recent");
     function filter() {
       const query = input.value.trim().toLowerCase();
       let count = 0;
       document.querySelectorAll<HTMLElement>(".tool-card").forEach((card) => {
+        const entry = card.closest<HTMLElement>(".tool-entry")!;
+        const id = entry.dataset.toolId!;
         const visible =
+          (library === "all" ||
+            (library === "favourites"
+              ? favourites.includes(id)
+              : recent.includes(id))) &&
           (category === "All" || card.dataset.toolCategory === category) &&
           `${card.dataset.name} ${card.dataset.toolCategory}`
             .toLowerCase()
             .includes(query);
-        card.hidden = !visible;
+        entry.hidden = !visible;
+        entry.style.order =
+          library === "recent" ? String(recent.indexOf(id)) : "";
         if (visible) count++;
       });
       document
         .querySelector("#no-results")!
         .toggleAttribute("hidden", count > 0);
       document.querySelector("#result-label")!.textContent =
-        query || category !== "All"
+        query || category !== "All" || library !== "all"
           ? `${count} tool${count === 1 ? "" : "s"} ready to help`
           : "A few everyday favourites, and more";
     }
     input.addEventListener("input", filter);
+    const updateStars = () =>
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-favourite]")
+        .forEach((button) => {
+          const selected = favourites.includes(button.dataset.favourite!);
+          button.textContent = selected ? "★" : "☆";
+          button.setAttribute("aria-pressed", String(selected));
+        });
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-favourite]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.favourite!;
+          const next = favourites.includes(id)
+            ? favourites.filter((value) => value !== id)
+            : [...favourites, id];
+          if (writeToolIds("lubo-favourites", next)) {
+            favourites = next;
+            document.querySelector("#preference-feedback")!.textContent =
+              "Favourites updated on this device.";
+          } else {
+            document.querySelector("#preference-feedback")!.textContent =
+              "Your browser could not save favourites. Enable local site storage and retry.";
+          }
+          updateStars();
+          filter();
+          if (button.closest<HTMLElement>(".tool-entry")!.hidden) {
+            document
+              .querySelector<HTMLButtonElement>('[data-library="favourites"]')!
+              .focus();
+          }
+        });
+      });
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-library]")
+      .forEach((button) =>
+        button.addEventListener("click", () => {
+          library = button.dataset.library!;
+          document.querySelectorAll("[data-library]").forEach((item) => {
+            item.classList.toggle("selected", item === button);
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+          filter();
+        }),
+      );
+    updateStars();
     document.querySelectorAll<HTMLButtonElement>(".tab").forEach((button) =>
       button.addEventListener("click", () => {
         category = button.dataset.category!;
@@ -184,6 +281,9 @@ import { tools, categories, icon } from "../lib/catalog";
     document.querySelector("#clear-search")?.addEventListener("click", () => {
       input.value = "";
       category = "All";
+      document
+        .querySelector<HTMLButtonElement>('[data-library="all"]')!
+        .click();
       document
         .querySelector<HTMLButtonElement>('[data-category="All"]')!
         .click();
