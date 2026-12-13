@@ -1,0 +1,30 @@
+{
+  "origin": "https://lubo-eight.vercel.app",
+  "commit": "7ce5c428657530b26f0bda966cc6eff849ee5640",
+  "checks": [
+    {
+      "operation": "discovery",
+      "result": "resize filtered to one tool and opened Resize image"
+    },
+    {
+      "operation": "resize-image",
+      "input": "sample.png",
+      "settings": "600x600JPEG, Enter submission",
+      "result": "decoded preview600x600,13.3KB, download completed; no observed browser warnings/errors",
+      "independent_output_check": "macOS sips identifies JPEG and600x600pixels"
+    },
+    {
+      "operation": "pdf-to-images",
+      "input": "sample.pdf,3pages",
+      "result": "three PNG previews893x1263; no observed browser warnings/errors"
+    },
+    {
+      "operation": "prepare-offline",
+      "result": "still running past30second UI reminder; completion unverified at time of capture"
+    }
+  ],
+  "limitations": [
+    "Smoke checks do not establish physical-device, full privacy lifecycle, spoken screen-reader or performance acceptance.",
+    "Offline readiness reminder is not proof of failure or completion."
+  ]
+}

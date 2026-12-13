@@ -20,4 +20,4 @@ The current goal is not complete. This audit maps the local first-release object
 
 Source evidence is in [release verification](release-verification.md), [native browser observations](evidence/native-final-smoke.json), [static checks](evidence/static-check.json), [contrast calculations](evidence/contrast.json), and the tests under ../tests. The wider benchmark protocol remains in [benchmarks](benchmarks.md).
 
-The retained hosting project was not deployed and is unavailable in the connected Sites account. Publication is not evidence of a usable local release and is not claimed here. Restoring hosting does not resolve the independent browser, accessibility and resource gaps above.
+The earlier Sites project was not deployed and remains unavailable. The user instead selected Vercel. Commit7ce5c42 deployed successfully to https://lubo-eight.vercel.app after the npm12 lockfile repair. Live response headers, metadata, image export and PDF rasterization passed. Offline preparation is still unverified. This deployment does not close the independent device, accessibility and resource gaps above.

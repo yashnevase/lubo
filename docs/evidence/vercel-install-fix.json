@@ -15,10 +15,15 @@
       "failed": 0
     },
     "production_build": "pass",
-    "static_references": "pass"
+    "static_references": "pass",
+    "ubuntu_ci": {
+      "result": "success",
+      "run": "https://github.com/yashnevase/lubo/actions/runs/49121003438"
+    },
+    "vercel_commit_status": "success, Deployment has completed"
   },
   "runtime_followup": "ZIP writable-quota error retained when newer stream implementation masks it with a close error",
   "limitations": [
-    "Local clean install is not evidence of Linux or live Vercel success. Ubuntu CI was added for that environment."
+    "Live device, spoken screen-reader, update/rollback and repeated resource benchmarks remain incomplete."
   ]
 }

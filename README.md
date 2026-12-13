@@ -2,6 +2,8 @@
 
 Lubo is a browser-local toolkit for everyday image, PDF, spreadsheet and archive tasks. Its first local release contains 24 tool routes with shared worker processing, previews, cancellation, downloads, and compatible operation chains.
 
+Live site: [lubo-eight.vercel.app](https://lubo-eight.vercel.app/)
+
 ## Current status
 
 Implementation dated 13 December 2026. The local release builds successfully and has automated output tests. Browser smoke checks and responsive inspection ran during development. Final browser repetition covers all 24 tool routes, including ZIP extraction with independently matched output hashes. Keyboard discovery, Enter submission, result chaining and file-list focus were checked. Spoken screen-reader verification and the broader device/resource matrix remain incomplete. Public production readiness and cross-device acceptance remain unproven. See [release verification](docs/release-verification.md) for exact evidence and remaining gates.

@@ -61,3 +61,7 @@ Apply entry-count, expanded-byte, nested-archive, time, and path limits during e
 ## Benchmark gate
 
 Record device, OS, browser version, candidate revision, input fixture hash, cold/warm cache state, output correctness, elapsed time, responsiveness, supported memory observations, and failures. Use repeated runs with a stated aggregation method. Cover ordinary Android and iPhone hardware and desktop browsers before setting limits. Browser memory APIs are incomplete and differ across products, so label measurements and unavailable values honestly. No throughput, maximum-file-size, cross-browser-fidelity, or low-memory claim is approved by this research alone.
+
+## Updated OCR/AI candidate review
+
+PaddleOCR.js now has an official browser SDK and is prioritized alongside Tesseract for the OCR benchmark. This updates the earlier Tesseract-first suggestion without claiming OCR is shipped. Selected browser-model artifacts, source inspection and privacy/CSP gates are recorded in [browser AI review](browser-ai.md).

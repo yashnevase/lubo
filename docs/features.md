@@ -158,3 +158,7 @@ The research files provide primary sources for engine capabilities and license c
 ## Deployment implementation status
 
 Vercel import configuration now declares the Astro static build, full build pipeline, matching security headers and fresh service-worker/manifest cache rules. Canonical URLs use the selected deployment origin. These are implementation/configuration checks, not live deployment verification. See [deployment handoff](vercel-deployment.md).
+
+## OCR and optional-model decision update
+
+OCR remains an expansion gate. Benchmark the official PaddleOCR.js mobile/tiny pipeline against Tesseract before choosing the default. Local document embeddings are the first additional model experiment, followed by optional background removal/audio/text generation only after their quality, size, licensing and device gates. See [browser AI review](research/browser-ai.md). No OCR or LLM route was added to the core release.

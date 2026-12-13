@@ -1,0 +1,208 @@
+{
+  "inspection": "Registry/model metadata only, no inference benchmark and no weights downloaded",
+  "models": [
+    {
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "declared_license": "apache-2.0",
+      "variants": [
+        {
+          "path": "onnx/model_fp16.onnx",
+          "bytes": 724891911
+        },
+        {
+          "path": "onnx/model_int8.onnx",
+          "bytes": 364564558
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "bytes": 387943246
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "bytes": 272737275
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 364564671
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "bytes": 364564671
+        }
+      ]
+    },
+    {
+      "repo": "onnx-community/Qwen3-0.6B-ONNX",
+      "revision": "79346d370dfae34801d26993fda9ae2372900fd0",
+      "declared_license": null,
+      "variants": [
+        {
+          "path": "onnx/model_fp16.onnx",
+          "bytes": 1202829402
+        },
+        {
+          "path": "onnx/model_int8.onnx",
+          "bytes": 617687478
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "bytes": 919096585
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "bytes": 569789750
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 617687575
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "bytes": 617687575
+        }
+      ]
+    },
+    {
+      "repo": "Xenova/all-MiniLM-L6-v2",
+      "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+      "declared_license": "apache-2.0",
+      "variants": [
+        {
+          "path": "onnx/model_fp16.onnx",
+          "bytes": 45297825
+        },
+        {
+          "path": "onnx/model_int8.onnx",
+          "bytes": 22972370
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "bytes": 54578772
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "bytes": 30018257
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 22972370
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "bytes": 22845806
+        }
+      ]
+    },
+    {
+      "repo": "Xenova/whisper-tiny.en",
+      "revision": "79fb389fc764e7c395bd330e9531d9d32ada7049",
+      "declared_license": "apache-2.0",
+      "variants": [
+        {
+          "path": "onnx/decoder_model_fp16.onnx",
+          "bytes": 59283763
+        },
+        {
+          "path": "onnx/decoder_model_int8.onnx",
+          "bytes": 110040036
+        },
+        {
+          "path": "onnx/decoder_model_merged_fp16.onnx",
+          "bytes": 59602260
+        },
+        {
+          "path": "onnx/decoder_model_merged_int8.onnx",
+          "bytes": 30727547
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx",
+          "bytes": 86737938
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx",
+          "bytes": 46040376
+        },
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "bytes": 30727382
+        },
+        {
+          "path": "onnx/decoder_model_merged_uint8.onnx",
+          "bytes": 30727570
+        },
+        {
+          "path": "onnx/decoder_model_q4.onnx",
+          "bytes": 86542103
+        },
+        {
+          "path": "onnx/decoder_model_q4f16.onnx",
+          "bytes": 45723734
+        },
+        {
+          "path": "onnx/decoder_model_quantized.onnx",
+          "bytes": 30459718
+        },
+        {
+          "path": "onnx/decoder_model_uint8.onnx",
+          "bytes": 110040059
+        },
+        {
+          "path": "onnx/decoder_with_past_model_fp16.onnx",
+          "bytes": 56927741
+        },
+        {
+          "path": "onnx/decoder_with_past_model_int8.onnx",
+          "bytes": 108850111
+        },
+        {
+          "path": "onnx/decoder_with_past_model_q4.onnx",
+          "bytes": 85801365
+        },
+        {
+          "path": "onnx/decoder_with_past_model_q4f16.onnx",
+          "bytes": 45062280
+        },
+        {
+          "path": "onnx/decoder_with_past_model_quantized.onnx",
+          "bytes": 29228736
+        },
+        {
+          "path": "onnx/decoder_with_past_model_uint8.onnx",
+          "bytes": 108850130
+        },
+        {
+          "path": "onnx/encoder_model_fp16.onnx",
+          "bytes": 16519776
+        },
+        {
+          "path": "onnx/encoder_model_q4.onnx",
+          "bytes": 9006044
+        },
+        {
+          "path": "onnx/encoder_model_q4f16.onnx",
+          "bytes": 6303086
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "bytes": 10124913
+        },
+        {
+          "path": "onnx/encoder_model_uint8.onnx",
+          "bytes": 10079605
+        }
+      ]
+    },
+    {
+      "repo": "onnx-community/BiRefNet_lite-ONNX",
+      "revision": "de15b22ba131738a16dff04aab8bdf8dc32e3ac1",
+      "declared_license": "mit",
+      "variants": [
+        {
+          "path": "onnx/model_fp16.onnx",
+          "bytes": 114538221
+        }
+      ]
+    }
+  ]
+}
