@@ -169,18 +169,26 @@ export async function consumeZipEntry(
 ): Promise<number> {
   if (!entry.getData) throw new Error("This ZIP entry cannot be extracted.");
   let bytes = 0;
+  let limitError: Error | undefined;
   const writable = new WritableStream<Uint8Array>({
     write(chunk) {
       bytes += chunk.byteLength;
       if (bytes > maxBytes) {
-        throw new Error(
+        limitError = new Error(
           "The decompressed entry exceeds the supported memory limit.",
         );
+        throw limitError;
       }
       consume(chunk);
     },
   });
-  await entry.getData(writable, { checkSignature: true });
+  try {
+    await entry.getData(writable, { checkSignature: true });
+  } catch (cause) {
+    // Some stream implementations report a later close error instead of the
+    // sink's original rejection. Keep the actionable quota error when known.
+    throw limitError || cause;
+  }
   return bytes;
 }
 

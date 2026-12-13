@@ -1,0 +1,24 @@
+{
+  "reproduced_failure": "npm12.2.3 ci rejects missing @emnapi/core and runtime2.0.0-beta.3 records",
+  "repair": "npm12 lockfile repair adds two optional compiler runtime entries; existing package versions remain unchanged",
+  "clean_environment": {
+    "node": "24.15.0",
+    "npm": "12.2.3",
+    "host": "macOS ARM64",
+    "install": "npm ci --ignore-scripts, empty node_modules",
+    "result": "pass"
+  },
+  "checks": {
+    "typescript": "pass",
+    "regressions": {
+      "passed": 38,
+      "failed": 0
+    },
+    "production_build": "pass",
+    "static_references": "pass"
+  },
+  "runtime_followup": "ZIP writable-quota error retained when newer stream implementation masks it with a close error",
+  "limitations": [
+    "Local clean install is not evidence of Linux or live Vercel success. Ubuntu CI was added for that environment."
+  ]
+}

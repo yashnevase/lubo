@@ -5,5 +5,5 @@
     "types": ["node", "astro/client"],
     "skipLibCheck": true
   },
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules", ".verification"]
 }

@@ -33,3 +33,7 @@ The local checks do not prove Vercel response headers, live workers, offline pre
 - [Astro static rendering on Vercel](https://vercel.com/docs/frameworks/frontend/astro)
 - [Vercel configuration](https://vercel.com/docs/project-configuration/vercel-json)
 - [Production domain environment variable](https://vercel.com/docs/environment-variables/system-environment-variables)
+
+## First deployment install repair
+
+The initial npm ci failure came from incomplete optional compiler dependency records in the lockfile. The repaired lockfile was checked with npm12.2.3 and Node24.15.0 in a clean isolated install. Keep npm ci and --ignore-scripts. Switching to npm install in Vercel would hide the reproducibility problem rather than validate the repair. Pushes now trigger an Ubuntu clean-build workflow as well.

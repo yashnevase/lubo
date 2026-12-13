@@ -101,3 +101,7 @@ The shared workspace restores keyboard focus after rebuilding ordered file contr
 ### D09 Vercel static deployment
 
 The user selected GitHub repository yashnevase/lubo for Vercel import. Keep Astro static output in dist, reproduce the local security policy through Vercel header rules, and derive canonical URLs from SITE_URL or the Vercel production domain. No runtime adapter or processing backend is required. Deployed header, worker and cache-update verification remains a separate gate.
+
+### Clean installation and quota error reporting
+
+Deployment verification includes npm12 clean installation because npm11 missed incomplete optional compiler entries. Ubuntu CI runs the clean build. ZIP byte quotas retain their own rejection if a stream implementation replaces it with a later close error; oversized chunks remain unretained.
