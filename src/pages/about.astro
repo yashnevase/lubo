@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="A toolkit for everyday files — About | Lubo">
+  <article class="prose">
+    <div class="eyebrow">A LITTLE HELP, RIGHT WHEN YOU NEED IT</div>
+    <h1>Meet your everyday toolkit.</h1>
+    <p>
+      Lubo by NoDoc helps with the small file jobs that interrupt your day.
+      Resize a photo for a form, bring PDFs together, turn a table into readable
+      pages, or open a ZIP. Everything runs on your device.
+    </p>
+    <h2>Start with what needs doing</h2>
+    <p>
+      Search the <a href="/#tools">tool directory</a>, choose files, adjust the
+      settings, and process. Many tools accept multiple files. Use the up and
+      down controls to arrange files before combining them.
+    </p>
+    <h2>Built around your privacy</h2>
+    <p>
+      No signup is required. Selected files are processed locally. The site
+      downloads code and engines as needed, and “Prepare for offline” stores the
+      production assets for later use.{" "}
+      <a href="/privacy/">Read the privacy details.</a>
+    </p>
+    <h2>Know your output</h2>
+    <p>
+      This first release handles common JPEG, PNG and WebP images, unencrypted
+      PDFs, CSV/TSV data, XLSX workbooks and ZIP archives. Limits depend on
+      decoded size and the operation. Errors explain unsupported cases.
+    </p>
+    <p>
+      Table PDF export rebuilds a readable table using saved spreadsheet values.
+      Original workbook charts, styling and print layouts are excluded. This
+      export currently supports Latin-1 text. PDF text extraction reads existing
+      text, so scanned documents need a separate OCR tool.
+    </p>
+    <p>
+      PDF page edits may change interactive structures and invalidate digital
+      signatures. Inspect forms, links, bookmarks and annotations in the
+      exported PDF. Keep your originals.
+    </p>
+    <h2>More to come</h2>
+    <p>
+      Background removal, OCR, creative templates, additional document formats,
+      quick-access companions and video tools are planned expansions. Each needs
+      its own quality and performance checks.
+    </p>
+    <h2>Open-source foundations</h2>
+    <p>
+      Lubo uses native browser APIs and selected open-source libraries.{" "}
+      <a href="/licenses/">Read their license notices.</a>
+    </p>
+  </article>
+</Layout>

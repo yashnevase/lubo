@@ -1,0 +1,140 @@
+---
+import "../styles/global.css";
+const {
+  title = "Lubo — A little less file friction",
+  description = "Free tools for images, PDFs, spreadsheets and archives. Your files are processed on your device. No signup required.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#304df4" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="header wrap">
+      <a href="/" class="brand" aria-label="Lubo home">
+        lubo<span class="brand-dot"></span>
+        <small>by NoDoc</small>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#tools">All tools</a>
+        <a href="/about/">How it works</a>
+        <a href="/privacy/" class="privacy-link">
+          <span aria-hidden="true">◇</span> Private by design
+        </a>
+      </nav>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Switch colour theme"
+        title="Switch colour theme"
+      >
+        ◐
+      </button>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer wrap">
+      <div>
+        <a class="brand" href="/">
+          lubo<span class="brand-dot"></span>
+        </a>
+        <p>A little help for your everyday files.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about/">About Lubo</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/licenses/">Open-source notices</a>
+        <button id="offline-button" class="text-button">
+          Prepare for offline
+        </button>
+      </div>
+      <p class="footer-note" id="offline-status" role="status">
+        Made to work on your device. Free, without an account.
+      </p>
+    </footer>
+    <script>
+      let dark = false;
+      try {
+        dark = localStorage.getItem("lubo-theme") === "dark";
+      } catch {}
+      document.documentElement.classList.toggle("dark", dark);
+      document.querySelector("#theme-toggle")?.addEventListener("click", () => {
+        dark = !dark;
+        document.documentElement.classList.toggle("dark", dark);
+        try {
+          localStorage.setItem("lubo-theme", dark ? "dark" : "light");
+        } catch {}
+      });
+      if ("serviceWorker" in navigator && import.meta.env.PROD) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+      document
+        .querySelector("#offline-button")
+        ?.addEventListener("click", async () => {
+          const status = document.querySelector("#offline-status")!;
+          if (!("serviceWorker" in navigator) || !import.meta.env.PROD) {
+            status.textContent =
+              "Offline preparation is available in the production build.";
+            return;
+          }
+          status.textContent =
+            "Preparing pages and processing engines for offline use…";
+          try {
+            let timer: ReturnType<typeof setTimeout> | undefined;
+            const registration = await Promise.race([
+              navigator.serviceWorker.ready,
+              new Promise<never>((_, reject) => {
+                timer = setTimeout(
+                  () =>
+                    reject(
+                      new Error(
+                        "The offline worker is unavailable. Reload and retry.",
+                      ),
+                    ),
+                  15000,
+                );
+              }),
+            ]).finally(() => clearTimeout(timer));
+            if (registration.waiting) {
+              status.textContent =
+                "A new version is ready. Close all Lubo tabs, reopen the site, and prepare offline again.";
+              return;
+            }
+            const worker = registration.active;
+            if (!worker)
+              throw new Error("Offline worker is starting. Try again.");
+            const channel = new MessageChannel();
+            const preparationTimer = setTimeout(() => {
+              status.textContent =
+                "Offline preparation is taking longer than expected. Keep this page open, or retry when your connection is stable.";
+            }, 30000);
+            channel.port1.onmessage = (event) => {
+              clearTimeout(preparationTimer);
+              status.textContent = event.data.message;
+              channel.port1.close();
+            };
+            worker.postMessage({ type: "prepare" }, [channel.port2]);
+          } catch {
+            status.textContent =
+              "Offline preparation failed. Check your connection and try again.";
+          }
+        });
+    </script>
+  </body>
+</html>

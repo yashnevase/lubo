@@ -1,0 +1,50 @@
+
+> lubo@0.1.0 test
+> tsx --test tests/*.test.ts
+
+✔ batch processing is sequential and preserves successes around a failure (2.029334ms)
+✔ combined operations invoke their processor once with the complete ordered batch (0.389958ms)
+✔ all failures are returned without inventing a successful output (0.230333ms)
+✔ item progress is scaled into whole-job progress (0.217834ms)
+✔ output count is capped and later inputs are skipped (6.627625ms)
+✔ oversized output is rejected before it joins retained results (0.451542ms)
+✔ selection limits fail before processing starts (0.898084ms)
+✔ ZIP writable quota counts decompressed bytes and stops before retaining an oversized chunk (46.87775ms)
+✔ XLSX rejects oversized declared internal files before loading the workbook (4.40975ms)
+✔ ExcelJS browser bundle loads and round trips a workbook without window or document (124.905084ms)
+✔ CSV preserves quoted delimiters, escaped quotes, line breaks, BOM, and leading zeros (1.876833ms)
+✔ malformed quoted fields and oversized tables fail before exporting (0.760458ms)
+✔ CSV cleanup removes exact duplicates and blanks while preserving distinct case (0.962917ms)
+✔ CSV creates an independently readable XLSX with text values (80.175ms)
+✔ XLSX refuses a formula missing a saved result and exports cached zero correctly (51.867542ms)
+✔ table PDF paginates long input and reopens as a valid PDF (110.895833ms)
+✔ wide tables split horizontally while retaining portrait page geometry (7.818542ms)
+✔ ZIP round trip preserves data and resolves duplicate names safely (6.307916ms)
+✔ ZIP extraction flattens traversal paths and rejects empty/corrupt archives (5.73ms)
+✔ table PDF refuses scripts the bundled standard font cannot represent (0.537083ms)
+✔ input selection and unknown operations fail clearly (0.160167ms)
+✔ contain pads and cover crops without changing the image aspect ratio (13.120041ms)
+✔ one configured dimension preserves the aspect ratio and guards decoded output size (4.732417ms)
+✔ maximum-size encoding returns a result within the requested limit (3.305291ms)
+✔ impossible file targets fail instead of silently exceeding constraints (0.617167ms)
+✔ renaming preserves bytes and gives distinct safe batch filenames (1.505791ms)
+✔ SHA-256 output matches the independent standard vector (7.392708ms)
+✔ empty and excessive batches fail before work begins (0.510209ms)
+✔ image headers validate pixel limits before decoding (4.131708ms)
+✔ page ranges preserve explicit order, deduplicate, and reject impossible ranges (1.516958ms)
+✔ merging preserves file order and source pages (17.677917ms)
+✔ extraction preserves requested order and removal keeps unselected pages (10.275375ms)
+✔ rotation affects only selected pages and adds to existing rotation (4.706292ms)
+✔ watermark writes content and a font only on selected pages (12.477ms)
+✔ empty, damaged, and ambiguous inputs fail with useful errors (2.485625ms)
+✔ compression retains the exact original when rendering cannot reduce its size (0.898291ms)
+✔ smaller compression output advertises its image-only fidelity contract (0.911083ms)
+✔ compression rejects invalid quality or page subsets before loading its renderer (0.975625ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1120.965875

@@ -1,0 +1,415 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { tools, icon } from "../../lib/catalog";
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { id: tool.id }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const image = tool.category === "Images";
+const pdf = tool.category === "PDF";
+const table = tool.category === "Spreadsheets";
+const accept =
+  image || tool.id === "images-to-pdf"
+    ? "image/jpeg,image/png,image/webp"
+    : pdf
+      ? ".pdf"
+      : table
+        ? ".csv,.tsv,.xlsx"
+        : tool.id === "extract-zip"
+          ? ".zip"
+          : "";
+---
+
+<Layout
+  title={`${tool.name} — Free, private tools | Lubo`}
+  description={`${tool.description} Process files locally in your browser with Lubo. No account required.`}
+>
+  <section
+    class="workspace wrap"
+    data-operation={tool.id}
+    data-category={tool.category}
+  >
+    <a href={`/#tools`} class="back-link">
+      All tools / {tool.category}
+    </a>
+    <div class="workspace-heading">
+      <span
+        class:list={["tool-icon", tool.category.toLowerCase()]}
+        set:html={icon(tool.icon)}
+      />
+      <div>
+        <h1>{tool.name}</h1>
+        <p>{tool.description}</p>
+      </div>
+      <span class="local-badge">◇ Files stay on this device</span>
+    </div>
+    <div class="workspace-layout">
+      <div class="work-main">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="files" accept={accept} multiple />
+          <span class="drop-icon" set:html={icon(tool.icon)} />
+          <strong>Drop your files here</strong>
+          <span>
+            or <u>choose files</u> from your device
+          </span>
+          <small>
+            {accept
+              ? accept
+                  .replaceAll("image/", "")
+                  .replaceAll(",", " · ")
+                  .toUpperCase()
+              : "ANY FILE TYPE"}{" "}
+            · UP TO 100 MB TOTAL
+          </small>
+        </label>
+        <div class="file-section" hidden id="file-section">
+          <div class="file-section-heading">
+            <h2>
+              Your files <span id="file-count"></span>
+            </h2>
+            <button id="clear-files" class="text-button">
+              Clear all
+            </button>
+          </div>
+          <p class="micro-note">
+            Files are processed in the order below. Use the controls to reorder.
+          </p>
+          <ol id="file-list" class="file-list"></ol>
+          <button id="add-files" class="button secondary small">
+            Add more files
+          </button>
+        </div>
+        <div id="progress-section" class="progress-section" hidden>
+          <div class="progress-header">
+            <span id="progress-label" role="status" aria-live="polite">
+              Getting ready…
+            </span>
+            <button id="cancel" class="text-button">
+              Cancel
+            </button>
+          </div>
+          <progress
+            id="progress"
+            max="100"
+            value="0"
+            aria-label="Processing progress"
+          ></progress>
+        </div>
+        <div id="error" class="error-box" role="alert" hidden></div>
+        <p
+          id="result-status"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <section
+          id="results"
+          class="results"
+          hidden
+          aria-label="Processed files"
+        >
+          <div class="result-heading">
+            <h2>All sorted.</h2>
+            <span>✓ Processed locally</span>
+          </div>
+          <div id="output-list"></div>
+          <button id="download-all" class="button secondary" hidden>
+            Download all as ZIP
+          </button>
+          <p class="micro-note">
+            Check the exported file before submitting or sharing it. Your
+            originals stay intact.
+          </p>
+        </section>
+      </div>
+      <aside class="settings">
+        <div class="settings-heading">
+          <span>MAKE IT YOURS</span>
+          <h2>Export settings</h2>
+        </div>
+        <form id="options">
+          {tool.id === "compress-pdf" && (
+            <>
+              <label>
+                JPEG quality · %
+                <input
+                  type="number"
+                  name="quality"
+                  min="30"
+                  max="95"
+                  value="65"
+                />
+              </label>
+              <p class="micro-note">
+                Image-based compression rebuilds pages as pictures. It removes
+                selectable text, forms, links, vectors and accessibility
+                structure. Review your result. If the rebuilt file is larger,
+                your original is retained. Up to 50 pages.
+              </p>
+            </>
+          )}
+          {image && tool.id !== "contact-sheet" && (
+            <>
+              <label>
+                File format
+                <select name="format">
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </label>
+              <div class="field-pair">
+                <label>
+                  Width · px
+                  <input
+                    name="width"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    placeholder="Original"
+                  />
+                </label>
+                <label>
+                  Height · px
+                  <input
+                    name="height"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    placeholder="Original"
+                  />
+                </label>
+              </div>
+              <label>
+                Fit
+                <select name="fit">
+                  <option value="contain">Fit inside · pad</option>
+                  <option value="cover">Fill frame · crop</option>
+                  <option value="stretch">Stretch to dimensions</option>
+                </select>
+              </label>
+              <label>
+                Quality · %
+                <input
+                  name="quality"
+                  type="number"
+                  min="10"
+                  max="100"
+                  value="85"
+                />
+              </label>
+              {tool.id === "compress-image" && (
+                <label>
+                  Maximum file size · KB
+                  <input
+                    name="targetKB"
+                    type="number"
+                    min="1"
+                    max="100000"
+                    placeholder="Optional, e.g. 100"
+                  />
+                </label>
+              )}
+              {tool.id === "crop-image" && (
+                <>
+                  <label>
+                    Rotation
+                    <select name="rotation">
+                      <option value="0">0°</option>
+                      <option value="90">90° clockwise</option>
+                      <option value="180">180°</option>
+                      <option value="270">270° clockwise</option>
+                    </select>
+                  </label>
+                  <label>
+                    Flip
+                    <select name="flip">
+                      <option value="none">None</option>
+                      <option value="horizontal">Horizontal</option>
+                      <option value="vertical">Vertical</option>
+                    </select>
+                  </label>
+                  <p class="micro-note">
+                    Set width and height, then choose Fill frame for a centred
+                    crop.
+                  </p>
+                </>
+              )}
+              {tool.id === "adjust-image" && (
+                <>
+                  {["brightness", "contrast", "saturation"].map((name) => (
+                    <label>
+                      {name[0].toUpperCase() + name.slice(1)} · %
+                      <input
+                        type="number"
+                        name={name}
+                        min="0"
+                        max="200"
+                        value="100"
+                      />
+                    </label>
+                  ))}
+                </>
+              )}
+            </>
+          )}
+          {["watermark-image", "watermark-pdf"].includes(tool.id) && (
+            <label>
+              Watermark text
+              <input name="text" maxlength="100" value="DRAFT" required />
+            </label>
+          )}
+          {["split-pdf", "remove-pdf-pages", "rotate-pdf"].includes(
+            tool.id,
+          ) && (
+            <label>
+              Page numbers
+              <input
+                name="pages"
+                placeholder={
+                  tool.id === "rotate-pdf"
+                    ? "Leave empty for all pages"
+                    : "e.g. 1-3, 5"
+                }
+                required={tool.id !== "rotate-pdf"}
+              />
+              <small>Pages start at 1. Ranges are inclusive.</small>
+            </label>
+          )}
+          {tool.id === "rotate-pdf" && (
+            <label>
+              Rotation
+              <select name="rotation">
+                <option value="90">90° clockwise</option>
+                <option value="180">180°</option>
+                <option value="270">270° clockwise</option>
+              </select>
+            </label>
+          )}
+          {tool.id === "spreadsheet-to-pdf" && (
+            <>
+              <label>
+                Page orientation
+                <select name="orientation">
+                  <option value="landscape">Landscape</option>
+                  <option value="portrait">Portrait</option>
+                </select>
+              </label>
+              <p class="micro-note">
+                Readable table export repeats headings and splits wide tables
+                across pages. Workbook charts and original print layout are
+                outside this export mode.
+              </p>
+            </>
+          )}
+          {["xlsx-to-csv", "spreadsheet-to-pdf"].includes(tool.id) && (
+            <label>
+              Sheet name
+              <input name="sheet" placeholder="First sheet by default" />
+            </label>
+          )}
+          {tool.id === "rename-files" && (
+            <label>
+              Filename prefix
+              <input name="prefix" value="lubo" maxlength="50" required />
+            </label>
+          )}
+          {tool.id === "pdf-to-images" && (
+            <p class="micro-note">
+              Exports each page as PNG at a readable screen resolution. Up to 50
+              pages per job.
+            </p>
+          )}
+          {tool.id === "text-from-pdf" && (
+            <p class="micro-note">
+              Extracts existing selectable text. Scanned pages need OCR, which
+              is planned for a later release.
+            </p>
+          )}
+          {tool.id === "clean-csv" && (
+            <p class="micro-note">
+              Keeps the first header row and removes exact duplicate data rows.
+              Text, leading zeros and letter case are preserved.
+            </p>
+          )}
+          {tool.id === "extract-zip" && (
+            <p class="micro-note">
+              Extracts up to 1,000 files and 200 MB expanded data.
+              Password-protected archives are outside this release.
+            </p>
+          )}
+          {tool.id === "file-hash" && (
+            <p class="micro-note">
+              Downloads a SHA-256 checksum for each file. A checksum helps
+              compare files. It does not certify their safety.
+            </p>
+          )}
+          {tool.id === "contact-sheet" && (
+            <p class="micro-note">
+              Arrange your pictures in a three-column sheet with filenames. Use
+              the file controls to set their order.
+            </p>
+          )}
+          {tool.id === "merge-pdf" && (
+            <p class="micro-note">
+              Use the file controls to set document order. Each PDF is appended
+              in full.
+            </p>
+          )}
+          {tool.id === "images-to-pdf" && (
+            <p class="micro-note">
+              Each image becomes one A4 page. The image is fitted inside the
+              page with margins.
+            </p>
+          )}
+          {pdf && (
+            <p class="micro-note">
+              PDF edits can invalidate existing digital signatures. Encrypted
+              PDFs need to be decrypted first.
+            </p>
+          )}
+        </form>
+        <button
+          id="run"
+          class="button primary run-button"
+          type="submit"
+          form="options"
+          disabled
+        >
+          Choose files to start
+        </button>
+        <p class="settings-note">
+          No upload. No account.
+          <br />
+          Just your browser doing its thing.
+        </p>
+      </aside>
+    </div>
+    <section class="tool-help">
+      <h2>A small job, handled privately.</h2>
+      <div class="help-grid">
+        <div>
+          <b>Choose your files</b>
+          <p>Pick files from your device. Lubo keeps them in this session.</p>
+        </div>
+        <div>
+          <b>Make your changes</b>
+          <p>
+            Adjust the settings and process locally. Larger files take more time
+            and memory.
+          </p>
+        </div>
+        <div>
+          <b>Take the result</b>
+          <p>
+            Inspect and download your output. Closing this page clears the
+            working session.
+          </p>
+        </div>
+      </div>
+    </section>
+  </section>
+  <script>
+    import "../../client/workspace";
+  </script>
+</Layout>

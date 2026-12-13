@@ -1,0 +1,10 @@
+{
+  "html_pages": 29,
+  "tool_pages": 24,
+  "initial_gzip_bytes": {
+    "javascript": 1184,
+    "css": 5134
+  },
+  "offline_assets": 256,
+  "failures": []
+}

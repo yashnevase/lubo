@@ -1,0 +1,193 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { tools, categories, icon } from "../lib/catalog";
+---
+
+<Layout>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="spark">✳</span> YOUR EVERYDAY FILE TOOLKIT
+      </div>
+      <h1>
+        A little less
+        <br />
+        <em>file friction.</em>
+      </h1>
+      <p>
+        Big file? Wrong format? Just one tiny edit?
+        <br class="desktop-break" /> Make it work, right here on your device.
+      </p>
+      <a href="#tools" class="button primary">
+        Find your tool <span aria-hidden="true">⌘</span>
+      </a>
+      <div class="hero-trust">
+        <span>✓ No uploads</span>
+        <span>✓ No signup</span>
+        <span>✓ Always free</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-label">A FEW CLICKS. ALL SORTED.</div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="art-card art-image">
+        <span class="art-file-tag">IMAGE.JPG</span>
+        <div class="landscape">
+          <div class="sun"></div>
+          <div class="mountain"></div>
+        </div>
+        <span class="art-card-bottom">
+          The perfect size. <b>600 × 600 px</b>
+        </span>
+      </div>
+      <div class="art-card art-pdf">
+        <span class="art-pdf-icon">PDF</span>
+        <div class="fake-line long"></div>
+        <div class="fake-line"></div>
+        <div class="fake-line long"></div>
+        <div class="fake-line short"></div>
+        <div class="art-pdf-bottom">
+          <span>All together.</span>
+          <b>12 pages</b>
+        </div>
+      </div>
+      <div class="art-sticker">
+        Yours.
+        <br />
+        Stays yours. <span>✳</span>
+      </div>
+      <div class="art-ready">
+        <span>✓</span> Ready for whatever’s next.
+      </div>
+    </div>
+  </section>
+  <div class="privacy-strip">
+    <div class="wrap strip-inner">
+      <strong>◇ Your files stay with you.</strong>
+      <span>Everything is processed in your browser, on your device.</span>
+      <a href="/privacy/">Here’s how it works</a>
+    </div>
+  </div>
+  <section id="tools" class="tools-section wrap">
+    <div class="section-top">
+      <div>
+        <div class="eyebrow">SMALL TOOLS. BIG DIFFERENCE.</div>
+        <h2>What needs doing?</h2>
+      </div>
+      <p>A good tool gets out of your way.</p>
+    </div>
+    <div class="discovery-bar">
+      <div class="tabs" role="group" aria-label="Filter by category">
+        <button class="tab selected" data-category="All" aria-pressed="true">
+          All tools <span>{tools.length}</span>
+        </button>
+        {categories.map((category) => (
+          <button class="tab" data-category={category} aria-pressed="false">
+            {category}
+          </button>
+        ))}
+      </div>
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="tool-search"
+          placeholder="Find a tool…"
+          aria-label="Search tools"
+        />
+      </label>
+    </div>
+    <div class="results-meta">
+      <span id="result-label" role="status" aria-live="polite">
+        A few everyday favourites, and more
+      </span>
+      <span>LOCAL PROCESSING · ZERO SIGNUP</span>
+    </div>
+    <div class="tool-grid">
+      {tools.map((tool) => (
+        <a
+          class:list={["tool-card", tool.category.toLowerCase()]}
+          href={`/tools/${tool.id}/`}
+          data-name={`${tool.name} ${tool.description}`}
+          data-tool-category={tool.category}
+        >
+          <div class="card-top">
+            <span class="tool-icon" set:html={icon(tool.icon)} />
+            {"featured" in tool && tool.featured && (
+              <span class="featured-label">EVERYDAY FAVOURITE</span>
+            )}
+          </div>
+          <h3>{tool.name}</h3>
+          <p>{tool.description}</p>
+          <div class="card-bottom">
+            <span>{tool.category}</span>
+            <span class="open-label">
+              Open tool <span aria-hidden="true">+</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div id="no-results" class="empty-search" hidden>
+      <h3>No tools found</h3>
+      <p>Try “resize”, “PDF” or “ZIP”.</p>
+      <button class="button secondary" id="clear-search">
+        Clear search
+      </button>
+    </div>
+  </section>
+  <section class="closing wrap">
+    <span class="closing-icon">✳</span>
+    <div>
+      <h2>Your files. Your device. Your business.</h2>
+      <p>Choose a file, make your changes, take it with you. That’s all.</p>
+    </div>
+    <a href="/about/" class="button secondary">
+      Meet your toolkit
+    </a>
+  </section>
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#tool-search")!;
+    let category = "All";
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll<HTMLElement>(".tool-card").forEach((card) => {
+        const visible =
+          (category === "All" || card.dataset.toolCategory === category) &&
+          `${card.dataset.name} ${card.dataset.toolCategory}`
+            .toLowerCase()
+            .includes(query);
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+      document
+        .querySelector("#no-results")!
+        .toggleAttribute("hidden", count > 0);
+      document.querySelector("#result-label")!.textContent =
+        query || category !== "All"
+          ? `${count} tool${count === 1 ? "" : "s"} ready to help`
+          : "A few everyday favourites, and more";
+    }
+    input.addEventListener("input", filter);
+    document.querySelectorAll<HTMLButtonElement>(".tab").forEach((button) =>
+      button.addEventListener("click", () => {
+        category = button.dataset.category!;
+        document.querySelectorAll(".tab").forEach((tab) => {
+          tab.classList.toggle("selected", tab === button);
+          tab.setAttribute("aria-pressed", String(tab === button));
+        });
+        filter();
+      }),
+    );
+    document.querySelector("#clear-search")?.addEventListener("click", () => {
+      input.value = "";
+      category = "All";
+      document
+        .querySelector<HTMLButtonElement>('[data-category="All"]')!
+        .click();
+      input.focus();
+    });
+  </script>
+</Layout>

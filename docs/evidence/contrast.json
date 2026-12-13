@@ -1,0 +1,75 @@
+{
+  "method": "WCAG relative luminance from declared CSS solid colors. Selected semantic tokens only, not computed-style or exhaustive rendered-page coverage.",
+  "pairs": [
+    {
+      "pair": "light body",
+      "foreground": "#182029",
+      "background": "#ffffff",
+      "ratio": 16.44,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "light muted on panel",
+      "foreground": "#647080",
+      "background": "#f7f8fa",
+      "ratio": 4.74,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "light link",
+      "foreground": "#304df4",
+      "background": "#ffffff",
+      "ratio": 6.01,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "light primary",
+      "foreground": "#ffffff",
+      "background": "#304df4",
+      "ratio": 6.01,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "light success",
+      "foreground": "#17714e",
+      "background": "#ffffff",
+      "ratio": 5.99,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "dark body",
+      "foreground": "#ecedf3",
+      "background": "#13171e",
+      "ratio": 15.38,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "dark muted on panel",
+      "foreground": "#a0aabd",
+      "background": "#1b202a",
+      "ratio": 6.98,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "dark link",
+      "foreground": "#6279ff",
+      "background": "#13171e",
+      "ratio": 4.87,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "dark primary",
+      "foreground": "#ffffff",
+      "background": "#405ae4",
+      "ratio": 5.53,
+      "normal_text_AA": true
+    },
+    {
+      "pair": "dark success",
+      "foreground": "#86d8ae",
+      "background": "#13171e",
+      "ratio": 10.65,
+      "normal_text_AA": true
+    }
+  ]
+}

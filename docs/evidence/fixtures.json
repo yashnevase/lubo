@@ -1,0 +1,27 @@
+[
+  {
+    "name": "invalid.png",
+    "bytes": 41,
+    "sha256": "ebb76d0db4715c20b374f07d0176a580e5b14b0bdad03d092063277c5a92b486"
+  },
+  {
+    "name": "large.png",
+    "bytes": 79884,
+    "sha256": "eedf7f40c61c90dcfff566e6f8c27008492437b8049cc8ff27a2aecbf1a33b20"
+  },
+  {
+    "name": "sample.csv",
+    "bytes": 74,
+    "sha256": "77be8c4472642d9ae10edeea7ed74d5d826b7ae78376dfb85e88a6d8921f0483"
+  },
+  {
+    "name": "sample.pdf",
+    "bytes": 1474,
+    "sha256": "b329a92a1b085f154ab3d721872344feaaed3e57018cb822ce3bf4bfc15fc98d"
+  },
+  {
+    "name": "sample.png",
+    "bytes": 105016,
+    "sha256": "85d56a0e2685c417c6630edf20afb0977591c60b24f04e5b714aacad878d6ffa"
+  }
+]

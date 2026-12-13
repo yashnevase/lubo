@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Open-source notices | Lubo">
+  <article class="prose">
+    <h1>Built with open source.</h1>
+    <p>
+      Lubo uses native browser capabilities and libraries including PDF.js,
+      pdf-lib, ExcelJS, jsPDF, AutoTable and zip.js. Third-party copyrights and
+      licenses remain with their respective owners.
+    </p>
+    <p>
+      The production build generates a dependency inventory and bundled license
+      notices from installed packages, including build tools that may contribute
+      helper code. The inventory labels build and runtime candidates separately.
+    </p>
+    <ul>
+      <li>
+        <a href="/licenses/notices.txt">Full dependency license notices</a>
+      </li>
+      <li>
+        <a href="/licenses/inventory.json">Dependency inventory and versions</a>
+      </li>
+    </ul>
+    <p>
+      No AI models, third-party photos or stock templates are bundled with this
+      release. PDF.js includes standard font data and codec components. Their
+      individual notices are included in the full license file.
+    </p>
+  </article>
+</Layout>

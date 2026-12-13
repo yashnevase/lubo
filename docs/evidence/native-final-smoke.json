@@ -1,0 +1,158 @@
+{
+  "environment": "Native Google Chrome on macOS, production preview127.0.0.1:4323",
+  "coverage": "Smoke checks only. Does not establish full feature, physical-device or screen-reader acceptance.",
+  "rows": [
+    {
+      "tool": "resize-image",
+      "input": "sample.png",
+      "settings": "width320, JPEG, Enter submission",
+      "observed": "decoded preview320x240,4.0KB"
+    },
+    {
+      "tool": "compress-image",
+      "input": "resize result",
+      "settings": "max1KB then13KB",
+      "observed": "actionable quality-floor error and source retention, then successful retry"
+    },
+    {
+      "tool": "convert-image",
+      "input": "compression result",
+      "settings": "WebP",
+      "observed": "decoded preview320x240,1748-byte completed download, independent format identification"
+    },
+    {
+      "tool": "crop-image",
+      "input": "WebP result",
+      "settings": "90degree clockwise",
+      "observed": "decoded JPEG240x320"
+    },
+    {
+      "tool": "adjust-image",
+      "input": "rotation result",
+      "settings": "brightness120",
+      "observed": "decoded JPEG240x320"
+    },
+    {
+      "tool": "watermark-image",
+      "input": "adjustment result",
+      "settings": "DRAFT",
+      "observed": "DRAFT visible on rotated preview"
+    },
+    {
+      "tool": "contact-sheet",
+      "input": "sample.png and watermark result",
+      "settings": "sample moved before watermark result",
+      "observed": "640x260 decoded sheet visually preserves reordered sequence"
+    },
+    {
+      "tool": "remove-pdf-pages",
+      "input": "sample.pdf,3pages",
+      "settings": "remove2",
+      "observed": "two-page output"
+    },
+    {
+      "tool": "rotate-pdf",
+      "input": "remove result",
+      "settings": "90degrees all pages",
+      "observed": "two-page rotated output"
+    },
+    {
+      "tool": "watermark-pdf",
+      "input": "rotate result",
+      "settings": "DRAFT",
+      "observed": "two-page output"
+    },
+    {
+      "tool": "text-from-pdf",
+      "input": "watermark result",
+      "settings": "defaults",
+      "observed": "132-byte text output from two pages"
+    },
+    {
+      "tool": "pdf-to-images",
+      "input": "sample.pdf",
+      "settings": "defaults",
+      "observed": "three decoded PNG previews893x1263"
+    },
+    {
+      "tool": "images-to-pdf",
+      "input": "rasterized first page PNG",
+      "settings": "defaults",
+      "observed": "one A4 page7.0KB"
+    },
+    {
+      "tool": "merge-pdf",
+      "input": "image-generated PDF then sample.pdf",
+      "settings": "input order",
+      "observed": "four-page7.9KB output"
+    },
+    {
+      "tool": "compress-pdf",
+      "input": "four-page merge",
+      "settings": "quality65",
+      "observed": "original retained at7.9KB when no reduction possible"
+    },
+    {
+      "tool": "split-pdf",
+      "input": "compression retained original",
+      "settings": "4,1",
+      "observed": "two-page7.4KB output"
+    },
+    {
+      "tool": "csv-to-xlsx",
+      "input": "sample.csv",
+      "settings": "defaults",
+      "observed": "four-row6.5KB workbook downloaded"
+    },
+    {
+      "tool": "xlsx-to-csv",
+      "input": "downloaded sample.xlsx selected through OS picker",
+      "settings": "first sheet",
+      "observed": "four-row81-byte CSV"
+    },
+    {
+      "tool": "clean-csv",
+      "input": "round-trip CSV",
+      "settings": "defaults",
+      "observed": "one duplicate removed,61-byte CSV"
+    },
+    {
+      "tool": "spreadsheet-to-pdf",
+      "input": "cleaned round-trip CSV",
+      "settings": "landscape",
+      "observed": "three-row one-page4.8KB PDF; Chrome independent PDF viewer visibly preserves IDs001/002, quoted-comma name Sample, Two and amounts120/75"
+    },
+    {
+      "tool": "file-hash",
+      "input": "sample.csv",
+      "settings": "SHA-256",
+      "observed": "Blob text equals independent shasum digest 77be8c4472642d9ae10edeea7ed74d5d826b7ae78376dfb85e88a6d8921f0483"
+    },
+    {
+      "tool": "rename-files",
+      "input": "sample.csv and sample.pdf",
+      "settings": "prefix lubo",
+      "observed": "lubo-001.csv74bytes and lubo-002.pdf1.4KB; batch ZIP download1573bytes completed"
+    },
+    {
+      "tool": "create-zip",
+      "input": "sample.csv and sample.pdf",
+      "settings": "defaults",
+      "observed": "two-file ZIP download1565bytes completed"
+    }
+  ],
+  "accessibility": [
+    "search filter to one result",
+    "Tab and Enter open result",
+    "Enter in settings submits",
+    "result count exposed to accessibility tree",
+    "move/remove focus continuity and status exposed",
+    "picker focus outline visually inspected"
+  ],
+  "limitations": [
+    "No spoken screen-reader announcement verification",
+    "Independent WebP decode denied filesystem access",
+    "Full remaining tool and device matrix incomplete",
+    "Final extraction repetition interrupted by browser restart and native-picker activation failure. Earlier extraction and automated archive evidence remains separate."
+  ]
+}

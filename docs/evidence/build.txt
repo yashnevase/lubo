@@ -1,0 +1,54 @@
+
+> lubo@0.1.0 build
+> node scripts/prepare-assets.mjs && astro build && node scripts/notices.mjs && node scripts/build-offline.mjs
+
+15:20:14 [types] Generated 72ms
+15:20:14 [build] output: "static"
+15:20:14 [build] mode: "static"
+15:20:14 [build] directory: /Users/yashnevse/Desktop/lubo/dist/
+15:20:14 [build] Collecting build info...
+15:20:14 [build] ✓ Completed in 90ms.
+15:20:14 [build] Building static entrypoints...
+15:20:14 [vite] ✓ built in 189ms
+15:20:14 [vite] ✓ built in 312ms
+15:20:15 [build] Rearranging server assets...
+
+ generating static routes 
+15:20:15   ├─ /404.html (+8ms) 
+15:20:15   ├─ /about/index.html (+9ms) 
+15:20:15   ├─ /licenses/index.html (+4ms) 
+15:20:15   ├─ /privacy/index.html (+3ms) 
+15:20:15   ├─ /robots.txt (+9ms) 
+15:20:15   ├─ /sitemap.xml (+2ms) 
+15:20:15   ├─ /tools/resize-image/index.html (+3ms) 
+15:20:15   ├─ /tools/compress-image/index.html (+1ms) 
+15:20:15   ├─ /tools/convert-image/index.html (+1ms) 
+15:20:15   ├─ /tools/crop-image/index.html (+1ms) 
+15:20:15   ├─ /tools/adjust-image/index.html (+1ms) 
+15:20:15   ├─ /tools/watermark-image/index.html (+1ms) 
+15:20:15   ├─ /tools/contact-sheet/index.html (+1ms) 
+15:20:15   ├─ /tools/merge-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/compress-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/split-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/remove-pdf-pages/index.html (+1ms) 
+15:20:15   ├─ /tools/rotate-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/watermark-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/images-to-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/pdf-to-images/index.html (+1ms) 
+15:20:15   ├─ /tools/text-from-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/spreadsheet-to-pdf/index.html (+1ms) 
+15:20:15   ├─ /tools/csv-to-xlsx/index.html (+1ms) 
+15:20:15   ├─ /tools/xlsx-to-csv/index.html (+1ms) 
+15:20:15   ├─ /tools/clean-csv/index.html (+1ms) 
+15:20:15   ├─ /tools/create-zip/index.html (+1ms) 
+15:20:15   ├─ /tools/extract-zip/index.html (+1ms) 
+15:20:15   ├─ /tools/rename-files/index.html (+1ms) 
+15:20:15   ├─ /tools/file-hash/index.html (+1ms) 
+15:20:15   ├─ /index.html (+2ms) 
+15:20:15 ✓ Completed in 74ms.
+
+15:20:15 [build] ✓ Completed in 652ms.
+15:20:15 [build] 29 page(s) built in 766ms
+15:20:15 [build] Complete!
+Generated notices for 332 installed packages, including build-tool attribution.
+Offline manifest generated for 256 assets.
