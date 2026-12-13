@@ -26,5 +26,16 @@
     "No repeated memory or processing benchmark claimed",
     "Public offline update/rollback and full privacy lifecycle remain open"
   ],
-  "dependencies_added": []
+  "dependencies_added": [],
+  "deployment": {
+    "implementation_commit": "cf56006",
+    "github_ci": {
+      "run_id": 49145738567,
+      "conclusion": "success"
+    },
+    "vercel_status": "success",
+    "live_origin": "https://lubo-eight.vercel.app",
+    "live_browser": "27 tools and Favourites visible; numbered sample.pdf from10, successful 3-page 2.2KB download, no console warnings/errors",
+    "independent_live_output": "Poppler pdftotext confirmed original pages1/2/3 plus footer numbers10/11/12"
+  }
 }
