@@ -162,3 +162,5 @@ Vercel import configuration now declares the Astro static build, full build pipe
 ## OCR and optional-model decision update
 
 OCR remains an expansion gate. Benchmark the official PaddleOCR.js mobile/tiny pipeline against Tesseract before choosing the default. Local document embeddings are the first additional model experiment, followed by optional background removal/audio/text generation only after their quality, size, licensing and device gates. See [browser AI review](research/browser-ai.md). No OCR or LLM route was added to the core release.
+
+Offline preparation now exposes saved-resource progress and bounded download failure. The shared page prevents duplicate preparation clicks. Generated-worker protocol checks cover completion and a stalled download without claiming physical-device/offline acceptance.

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "npm run check:deployment && node scripts/prepare-assets.mjs && astro build && node scripts/notices.mjs && node scripts/build-offline.mjs",
+    "build": "npm run check:deployment && node scripts/prepare-assets.mjs && astro build && node scripts/notices.mjs && node scripts/build-offline.mjs && npm run check:offline",
     "preview": "node scripts/serve.mjs",
     "test": "tsx --test tests/*.test.ts",
     "check": "tsc --noEmit",
-    "check:deployment": "node scripts/check-deployment.mjs"
+    "check:deployment": "node scripts/check-deployment.mjs",
+    "check:offline": "node scripts/check-offline.mjs"
   },
   "dependencies": {
     "@zip.js/zip.js": "2.25.1",

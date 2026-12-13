@@ -105,3 +105,7 @@ The user selected GitHub repository yashnevase/lubo for Vercel import. Keep Astr
 ### Clean installation and quota error reporting
 
 Deployment verification includes npm12 clean installation because npm11 missed incomplete optional compiler entries. Ubuntu CI runs the clean build. ZIP byte quotas retain their own rejection if a stream implementation replaces it with a later close error; oversized chunks remain unretained.
+
+### Offline preparation progress and bounded downloads
+
+Manifest and asset downloads during explicit preparation have per-resource20second abort budgets. Existing release-cache entries are reused. Progress messages keep the page channel alive, while readiness requires all assets. The generated-worker protocol is verified after build. Deployed two-version behavior and real offline exports remain separate checks.

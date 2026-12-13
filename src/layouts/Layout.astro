@@ -86,7 +86,9 @@ const {
       }
       document
         .querySelector("#offline-button")
-        ?.addEventListener("click", async () => {
+        ?.addEventListener("click", async (event) => {
+          const button = event.currentTarget as HTMLButtonElement;
+          if (button.disabled) return;
           const status = document.querySelector("#offline-status")!;
           if (!("serviceWorker" in navigator) || !import.meta.env.PROD) {
             status.textContent =
@@ -95,6 +97,7 @@ const {
           }
           status.textContent =
             "Preparing pages and processing engines for offline use…";
+          button.disabled = true;
           try {
             let timer: ReturnType<typeof setTimeout> | undefined;
             const registration = await Promise.race([
@@ -114,23 +117,35 @@ const {
             if (registration.waiting) {
               status.textContent =
                 "A new version is ready. Close all Lubo tabs, reopen the site, and prepare offline again.";
+              button.disabled = false;
               return;
             }
             const worker = registration.active;
             if (!worker)
               throw new Error("Offline worker is starting. Try again.");
             const channel = new MessageChannel();
-            const preparationTimer = setTimeout(() => {
-              status.textContent =
-                "Offline preparation is taking longer than expected. Keep this page open, or retry when your connection is stable.";
-            }, 30000);
+            let preparationTimer: ReturnType<typeof setTimeout>;
+            const remind = () =>
+              setTimeout(() => {
+                status.textContent =
+                  "Offline preparation is taking longer than expected. Keep this page open, or retry when your connection is stable.";
+                channel.port1.close();
+                button.disabled = false;
+              }, 30000);
+            preparationTimer = remind();
             channel.port1.onmessage = (event) => {
               clearTimeout(preparationTimer);
               status.textContent = event.data.message;
+              if (event.data.type === "progress") {
+                preparationTimer = remind();
+                return;
+              }
               channel.port1.close();
+              button.disabled = false;
             };
             worker.postMessage({ type: "prepare" }, [channel.port2]);
           } catch {
+            button.disabled = false;
             status.textContent =
               "Offline preparation failed. Check your connection and try again.";
           }

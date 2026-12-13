@@ -46,10 +46,22 @@ self.addEventListener('message',event=>{
  if(event.data?.type!=='prepare')return;
  event.waitUntil((async()=>{
   try{
-   const manifest=await fetch('/offline-assets.json',{cache:'reload'}).then(r=>r.json());
+   const manifestController=new AbortController();
+   const manifestTimer=setTimeout(()=>manifestController.abort(),20000);
+   let manifest;
+   try{const response=await fetch('/offline-assets.json',{cache:'reload',signal:manifestController.signal});if(!response.ok)throw new Error('Manifest unavailable');manifest=await response.json();}finally{clearTimeout(manifestTimer);}
    if(manifest.version!=='${version}')throw new Error('Version changed');
    const cache=await caches.open(CACHE);
-   for(const path of manifest.assets){const response=await fetch(path);if(!response.ok)throw new Error('Asset unavailable');await cache.put(path,response);}
+   let completed=0;
+   for(const path of manifest.assets){
+    if(!await cache.match(path)){
+     const controller=new AbortController();
+     const timer=setTimeout(()=>controller.abort(),20000);
+     try{const response=await fetch(path,{signal:controller.signal});if(!response.ok)throw new Error('Asset unavailable');await cache.put(path,response);}finally{clearTimeout(timer);}
+    }
+    completed++;
+    if(completed===1||completed%10===0||completed===manifest.assets.length)event.ports[0]?.postMessage({type:'progress',message:'Preparing offline: '+completed+' of '+manifest.assets.length+' resources saved.'});
+   }
    event.ports[0]?.postMessage({message:'Ready offline. Pages and processing engines are saved on this device. Browser storage eviction can remove them.'});
   }catch{event.ports[0]?.postMessage({message:'Could not prepare every tool. Reconnect and retry. Keep the site open until preparation finishes.'});}
  })());
